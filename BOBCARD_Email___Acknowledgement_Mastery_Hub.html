@@ -1,0 +1,3421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>BOBCARD Email &amp; Acknowledgement Mastery Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --btn-secondary-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-bg: #e6eff2;
+      --secondary-border: #b3ccd4;
+      --tertiary: #785008;
+      --badge-warm-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fdeceb;
+      --error-border: #f5b8b4;
+
+      /* Semantic */
+      --positive: #1e6b48;
+      --positive-bg: #e7f4ed;
+      --positive-border: #a7d7be;
+      --warning: #9a5b00;
+      --warning-bg: #fdf3dc;
+      --warning-border: #ebd08b;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --thin-rule: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --pill-size: 0.6875rem;
+
+      /* Spacing scale (4pt base) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Briefing Dossier Header */
+    .dossier-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--pill-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .header-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+    }
+    .disclaimer-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+      max-width: 68ch;
+    }
+
+    /* Top KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-2xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Navigation Bar: Study Mode vs Practice Mode + Section Tabs */
+    .nav-dock {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .nav-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--thin-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      gap: var(--space-xs);
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: var(--body-size);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn:hover { color: var(--on-surface); background: var(--surface-container-high); }
+    .mode-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .mode-badge {
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      padding: var(--space-2xs) var(--space-xs);
+      border-radius: var(--badge-radius);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .tab-btn.is-active {
+      background: var(--secondary-bg);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      box-shadow: inset 0 -2.5px 0 var(--secondary);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .tab-btn.is-mode-dim {
+      opacity: 0.72;
+    }
+
+    /* Buttons */
+    .btn {
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--body-size);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--btn-secondary-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-accent {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border: 1px solid var(--secondary);
+    }
+    .btn-accent:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-bg);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Panels & Typography */
+    .section-panel {
+      display: none;
+      gap: var(--space-lg);
+      animation: fadePanel var(--dur-short) var(--ease-out);
+    }
+    .section-panel.is-visible {
+      display: grid;
+    }
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header-block {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+    }
+    .section-deck {
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 68ch;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .card-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--badge-warm-bg);
+      color: var(--tertiary);
+    }
+    .tag-slate {
+      background: var(--secondary-bg);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Two-column Asymmetric Grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .equal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Section 1: Interactive Email Anatomy */
+    .anatomy-sentence-box {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .anatomy-chip {
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      cursor: pointer;
+      text-align: left;
+      display: grid;
+      gap: var(--space-2xs);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .anatomy-chip:hover {
+      border-color: var(--secondary);
+      background: var(--secondary-bg);
+    }
+    .anatomy-chip.is-selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .anatomy-chip-label {
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .anatomy-chip.is-selected .anatomy-chip-label {
+      color: var(--primary-container);
+    }
+    .anatomy-chip-text {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* Wrong vs Right Side-by-Side Comparison */
+    .compare-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .compare-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .compare-box--wrong {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-left: 4px solid var(--error);
+    }
+    .compare-box--right {
+      background: var(--positive-bg);
+      border: 1px solid var(--positive-border);
+      border-left: 4px solid var(--positive);
+    }
+    .compare-label {
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .compare-box--wrong .compare-label { color: var(--error); }
+    .compare-box--right .compare-label { color: var(--positive); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--body-size);
+    }
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--thin-rule);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Collapsible Sections */
+    details.collapsible {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    details.collapsible > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 48px;
+      background: var(--surface-container-low);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    details.collapsible > summary:hover {
+      background: var(--surface-container);
+    }
+    details.collapsible > summary::-webkit-details-marker { display: none; }
+    .collapsible-body {
+      border-top: var(--thin-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .summary-chevron {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .input-control, .select-control {
+      width: 100%;
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+    .checkbox-row {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Draft Output Box */
+    .draft-preview {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    /* Mini-Drills */
+    .drill-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .drill-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .drill-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .drill-opt-btn {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 500;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .drill-opt-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--secondary);
+    }
+    .drill-opt-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .drill-opt-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+      display: none;
+    }
+    .feedback-banner.is-visible { display: block; }
+    .feedback-banner.is-good {
+      background: var(--positive-bg);
+      border: 1px solid var(--positive-border);
+      color: var(--positive);
+    }
+    .feedback-banner.is-bad {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error);
+    }
+
+    /* Section 3: Knowledge Quadrant & Scenarios */
+    .quadrant-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .quad-btn {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .quad-btn:hover {
+      border-color: var(--secondary);
+      background: var(--secondary-bg);
+    }
+    .quad-btn.is-active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .quad-btn.is-active .index-num,
+    .quad-btn.is-active .quad-sub {
+      color: var(--primary-container);
+    }
+    .quad-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .decision-tree {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .tree-step-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .subtab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--thin-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .subtab-btn {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .subtab-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Section 4: QA Audit Lab */
+    .qa-checklist {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .qa-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .qa-check-item input {
+      margin-top: var(--space-xs);
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .qa-check-item.is-hit {
+      background: var(--positive-bg);
+      border-color: var(--positive-border);
+    }
+    .qa-check-item.is-missed {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+    }
+    .qa-check-item.is-false-alarm {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    .email-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .draft-audit-box {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+    }
+
+    /* Section 5: Flashcards & Quiz */
+    .flashcard-stage {
+      perspective: 1000px;
+    }
+    .flashcard {
+      width: 100%;
+      min-height: 240px;
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      cursor: pointer;
+      text-align: left;
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard.is-flipped {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .flashcard-face-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .flashcard-text {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      margin: 0;
+    }
+    .flashcard.is-flipped .flashcard-text {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    .quiz-option {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 48px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .header-main, .split-grid, .equal-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm);
+      }
+      .kpi-grid, .quadrant-grid, .compare-pair {
+        grid-template-columns: 1fr;
+      }
+      .figure-card, .drill-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Dossier Header -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Study &amp; Practice Dossier</span>
+          <span class="dossier-meta">Corporate Banking Correspondence · Basic to Advanced</span>
+        </div>
+        <span class="dossier-meta">Baseline Assessment: 91/100 · Target: Precision &amp; QA Zero-Defect</span>
+      </div>
+
+      <div class="header-main">
+        <div>
+          <h1 class="title">BOBCARD Email &amp; Acknowledgement Mastery Hub</h1>
+          <p class="standfirst">Interactive architecture, grammar precision drills, Knowledge Quadrant simulation, and QA audit training for natural, accurate corporate acknowledgements.</p>
+          <p class="disclaimer-note">Training note: All templates and examples are fictional practice guides derived from the study notes. Always follow actual company SOPs, approved email formats, and official security/communication policies in live operations.</p>
+        </div>
+
+        <div class="kpi-grid" aria-label="Progress Summary">
+          <div class="kpi-tile">
+            <span class="kpi-label">Mini-Drills</span>
+            <span class="kpi-value" id="kpi-drills">0 / 9</span>
+            <span class="kpi-sub">Grammar &amp; Vocab</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">QA Audits</span>
+            <span class="kpi-value" id="kpi-audits">0 / 6</span>
+            <span class="kpi-sub">Error Detection</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Flashcards</span>
+            <span class="kpi-value" id="kpi-cards">0 / 15</span>
+            <span class="kpi-sub">Rules Mastered</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Quiz Score</span>
+            <span class="kpi-value" id="kpi-quiz">0 / 12</span>
+            <span class="kpi-sub">Retention Check</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mode Switch & Section Navigation -->
+    <nav class="nav-dock" aria-label="Primary Mode and Section Navigation">
+      <div class="nav-top-row">
+        <div class="mode-switch" role="group" aria-label="Learning Mode">
+          <button type="button" class="mode-btn is-active" id="btn-mode-study" onclick="switchMode('study')">
+            Study Mode <span class="mode-badge">01–03</span>
+          </button>
+          <button type="button" class="mode-btn" id="btn-mode-practice" onclick="switchMode('practice')">
+            Practice Mode <span class="mode-badge">04–05</span>
+          </button>
+        </div>
+
+        <div class="nav-actions">
+          <span class="inline-status" id="save-status" aria-live="polite"></span>
+          <button type="button" class="btn btn-danger-outline" id="btn-reset-all" onclick="handleResetProgress(this)">Reset Progress</button>
+        </div>
+      </div>
+
+      <div class="section-tabs" role="tablist" aria-label="Module Sections">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" id="tab-blueprint" onclick="selectSection('blueprint')">
+          <span class="index-num">01</span> Architecture Blueprint
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-grammar" onclick="selectSection('grammar')">
+          <span class="index-num">02</span> Grammar &amp; Precision
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-scenarios" onclick="selectSection('scenarios')">
+          <span class="index-num">03</span> Scenarios &amp; Quadrants
+        </button>
+        <button type="button" class="tab-btn is-mode-dim" role="tab" aria-selected="false" id="tab-qa" onclick="selectSection('qa')">
+          <span class="index-num">04</span> Empathy &amp; QA Audit Lab
+        </button>
+        <button type="button" class="tab-btn is-mode-dim" role="tab" aria-selected="false" id="tab-quiz" onclick="selectSection('quiz')">
+          <span class="index-num">05</span> Flashcards &amp; Mastery Quiz
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: INTERACTIVE ARCHITECTURE BLUEPRINT             -->
+    <!-- ========================================================= -->
+    <section id="panel-blueprint" class="section-panel is-visible" aria-labelledby="heading-blueprint">
+      <div class="section-header-block">
+        <div>
+          <h2 id="heading-blueprint" class="section-title">01 · Interactive Architecture Blueprint</h2>
+          <p class="section-deck">Click any of the 7 core components below to inspect exact grammar placement, inclusion rules, and Wrong vs. Right examples.</p>
+        </div>
+        <span class="tag">Golden Rule: Accurate &amp; Efficient &gt; Longest</span>
+      </div>
+
+      <!-- Clickable 7-Component Sentence Anatomy -->
+      <div class="figure-card">
+        <div class="card-title-row">
+          <h3 class="card-heading">The Complete 7-Part Anatomy (Click any segment)</h3>
+          <span class="dossier-meta">Module 1.2 · Core Structure</span>
+        </div>
+
+        <div class="anatomy-sentence-box" id="anatomy-chips" role="group" aria-label="Acknowledgement sentence components">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="split-grid" id="anatomy-inspector">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Acknowledgement vs Resolution & Component Inclusion Decision Table -->
+      <div class="equal-grid">
+        <div class="figure-card">
+          <div class="card-title-row">
+            <h3 class="card-heading">Acknowledgement vs. Resolution</h3>
+            <span class="tag tag-slate">Never Mix Purpose</span>
+          </div>
+          <p>Acknowledgement confirms we read the email, understood the concern, know what the customer wants, and recognize any inconvenience. It does <strong>not</strong> mean the request is approved or the complaint is proven valid.</p>
+          <div class="compare-pair">
+            <div class="compare-box compare-box--right">
+              <span class="compare-label">Acknowledgement</span>
+              <p><strong>Purpose:</strong> What the customer is saying &amp; wants (concern reference).</p>
+              <p><em>“We understand your concern regarding the payment of ₹5,000 not being reflected in your credit card account.”</em></p>
+            </div>
+            <div class="compare-box compare-box--right" style="background: var(--secondary-bg); border-color: var(--secondary-border); border-left-color: var(--secondary);">
+              <span class="compare-label" style="color: var(--secondary);">Resolution (Post-Verification)</span>
+              <p><strong>Purpose:</strong> Actual findings &amp; policy after account review.</p>
+              <p><em>“Upon reviewing your credit card account, we would like to inform you that your payment of ₹5,000 has been credited to your account.”</em></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="card-title-row">
+            <h3 class="card-heading">Component Inclusion Decision Matrix</h3>
+            <span class="tag">Module 1.3</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Include When</th>
+                  <th>Omit When</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Reference</strong></td>
+                  <td>Formal reply</td>
+                  <td>Using an alternative natural opening</td>
+                </tr>
+                <tr>
+                  <td><strong>Date</strong></td>
+                  <td>Available and relevant</td>
+                  <td>Date is missing (never invent)</td>
+                </tr>
+                <tr>
+                  <td><strong>Concern</strong></td>
+                  <td><strong>Always</strong></td>
+                  <td>Never</td>
+                </tr>
+                <tr>
+                  <td><strong>Amount</strong></td>
+                  <td>Specific financial concern</td>
+                  <td>General enquiry</td>
+                </tr>
+                <tr>
+                  <td><strong>Card details</strong></td>
+                  <td>Needed for identification &amp; permitted</td>
+                  <td>Missing or unnecessary</td>
+                </tr>
+                <tr>
+                  <td><strong>Empathy</strong></td>
+                  <td>Complaint, inconvenience, or delay</td>
+                  <td>Routine information enquiry</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Universal Practice Sentence Builder -->
+      <div class="figure-card">
+        <div class="card-title-row">
+          <h3 class="card-heading">Universal Practice Sentence Builder</h3>
+          <span class="tag tag-positive">Hands-on Assembly</span>
+        </div>
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="builder-starter">Communication Pattern</label>
+            <select class="select-control" id="builder-starter" onchange="updateBuilder()">
+              <option value="req_for">Request for + noun</option>
+              <option value="req_to">Request to + V1 (verb)</option>
+              <option value="general">General email reference</option>
+              <option value="enquiry">Enquiry regarding + topic</option>
+              <option value="concern">Concern regarding + issue</option>
+              <option value="followup">Follow-up email regarding + issue</option>
+              <option value="wish">Customer intention (wish to + V1)</option>
+              <option value="difficulty">Customer difficulty (difficulties + -ing / with)</option>
+              <option value="unknown">Unknown / unfamiliar issue</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="builder-date">Email Date (Optional)</label>
+            <input class="input-control" id="builder-date" type="text" value="20 December 2026" oninput="updateBuilder()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="builder-concern">Concern / Action Phrase</label>
+            <input class="input-control" id="builder-concern" type="text" value="the reversal of the annual fee" oninput="updateBuilder()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="builder-amount">Amount (Optional)</label>
+            <input class="input-control" id="builder-amount" type="text" value="₹1,500" oninput="updateBuilder()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="builder-card">Masked Card Ending (Optional)</label>
+            <input class="input-control" id="builder-card" type="text" value="3850" maxlength="4" oninput="updateBuilder()">
+          </div>
+          <div class="field-group">
+            <span class="field-label">Empathy Sentence</span>
+            <label class="checkbox-row">
+              <input type="checkbox" id="builder-empathy" checked onchange="updateBuilder()">
+              Include regret/empathy
+            </label>
+          </div>
+        </div>
+
+        <div class="draft-preview" id="builder-output" aria-live="polite"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+          <button type="button" class="btn btn-primary" onclick="copyBuilderDraft()">Copy Practice Draft</button>
+          <button type="button" class="btn btn-secondary" onclick="loadBuilderPreset('fee')">Preset: Fee Reversal</button>
+          <button type="button" class="btn btn-secondary" onclick="loadBuilderPreset('payment')">Preset: Missing Payment</button>
+          <button type="button" class="btn btn-secondary" onclick="loadBuilderPreset('limit')">Preset: Limit Enquiry</button>
+          <span class="inline-status" id="builder-copy-msg" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- Collapsible: The 10 Master Sentence Starters & 30-Second Method -->
+      <details class="collapsible">
+        <summary>
+          <span>Reference: The 10 Master Sentence Starters &amp; 30-Second Execution Method</span>
+          <span class="summary-chevron">Expand / Collapse</span>
+        </summary>
+        <div class="collapsible-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Starter Type</th>
+                  <th>Formula &amp; Logic</th>
+                  <th>Practice Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="index-num">01</span></td>
+                  <td><strong>General Reference</strong></td>
+                  <td><code>This is with reference to your email regarding + concern.</code></td>
+                  <td>This is with reference to your email regarding the payment status of your BOBCARD credit card.</td>
+                </tr>
+                <tr>
+                  <td><span class="index-num">02</span></td>
+                  <td><strong>Dated Reference</strong></td>
+                  <td><code>This is with reference to your email dated + date + regarding + concern.</code></td>
+                  <td>This is with reference to your email dated 20 December 2026 regarding the reversal of the annual fee.</td>
+                </tr>
+                <tr>
+                  <td><span class="index-num">03</span></td>
+                  <td><strong>Enquiry</strong></td>
+                  <td><code>This is with reference to your enquiry regarding + topic.</code></td>
+                  <td>This is with reference to your enquiry regarding the available credit limit on your credit card.</td>
+                </tr>
+                <tr>
+                  <td><span class="index-num">04</span></td>
+                  <td><strong>Request for</strong></td>
+                  <td><code>This is with reference to your request for + noun.</code></td>
+                  <td>This is with reference to your request for a replacement credit card.</td>
+                </tr>
+                <tr>
+                  <td><span class="index-num">05</span></td>
+                  <td><strong>Request to</strong></td>
+                  <td><code>This is with reference to your request to + V1.</code></td>
+                  <td>This is with reference to your request to update your registered mobile number.</td>
+                </tr>
+                <tr>
+                  <td><span class="index-num">06</span></td>
+                  <td><strong>Complaint / Concern</strong></td>
+                  <td><code>This is with reference to your concern regarding + issue.</code> / <code>We understand your concern regarding...</code></td>
+                  <td>We understand your concern regarding the payment not being reflected in your credit card account.</td>
+                </tr>
+                <tr>
+                  <td><span class="index-num">07</span></td>
+                  <td><strong>Follow-up</strong></td>
+                  <td><code>This is with reference to your follow-up email regarding + previous issue.</code></td>
+                  <td>This is with reference to your follow-up email regarding the refund not being credited to your account.</td>
+                </tr>
+                <tr>
+                  <td><span class="index-num">08</span></td>
+                  <td><strong>Customer Intention</strong></td>
+                  <td><code>We understand that you wish to + V1.</code> (Omit “eligible” until verified.)</td>
+                  <td>We understand that you wish to convert your transaction into EMI.</td>
+                </tr>
+                <tr>
+                  <td><span class="index-num">09</span></td>
+                  <td><strong>Customer Difficulty</strong></td>
+                  <td><code>We understand that you are experiencing difficulties + verb-ing / with + noun.</code></td>
+                  <td>We understand that you are experiencing difficulties accessing your credit card account.</td>
+                </tr>
+                <tr>
+                  <td><span class="index-num">10</span></td>
+                  <td><strong>Unknown / Unfamiliar</strong></td>
+                  <td><code>Thank you for bringing this matter to our attention.</code></td>
+                  <td>Thank you for bringing this matter to our attention. We understand that you have encountered an unfamiliar issue while using the mobile application.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="aside-box">
+            <strong>30-Second Acknowledgement Method (For Straightforward Emails):</strong>
+            <span>0–5s: Identify main concern → 5–10s: Select communication type → 10–15s: Assess information (Quadrant) → 15–22s: Build sentence with exact collocations → 22–27s: Calibrate empathy → 27–30s: Perform QA check. (In complex/high-risk cases, accuracy &amp; security outweigh speed.)</span>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: GRAMMAR & PRECISION CHEAT SHEET                -->
+    <!-- ========================================================= -->
+    <section id="panel-grammar" class="section-panel" aria-labelledby="heading-grammar">
+      <div class="section-header-block">
+        <div>
+          <h2 id="heading-grammar" class="section-title">02 · Grammar &amp; Precision Cheat Sheet</h2>
+          <p class="section-deck">Your highest-priority upgrade areas: exact banking prepositions, Request for vs. Request to mechanics, and natural professional English.</p>
+        </div>
+        <span class="tag">Assessment Priority: Highest</span>
+      </div>
+
+      <!-- SUB-MODULE A: PREPOSITION & COLLOCATION MASTERY -->
+      <div class="figure-card">
+        <div class="card-title-row">
+          <h3 class="card-heading">A. Banking Preposition &amp; Collocation Mastery</h3>
+          <span class="tag tag-slate">Replace Vague “Connected to”</span>
+        </div>
+
+        <div class="compare-pair">
+          <div class="compare-box compare-box--wrong">
+            <span class="compare-label">Vague / Less Natural</span>
+            <p>“Annual fee <strong>connected to</strong> your card”</p>
+            <p>“Payment <strong>reflected on</strong> your account”</p>
+            <p>“Refund <strong>credited in</strong> your account”</p>
+            <p>“Duplicate transaction <strong>reflected to</strong> your statement”</p>
+          </div>
+          <div class="compare-box compare-box--right">
+            <span class="compare-label">Exact Banking Collocation</span>
+            <p>“Annual fee <strong>charged on</strong> your card”</p>
+            <p>“Payment <strong>reflected in</strong> your account”</p>
+            <p>“Refund <strong>credited to</strong> your account”</p>
+            <p>“Duplicate transaction <strong>reflected in</strong> your statement”</p>
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <strong>Critical Distinction — IN vs. TO vs. TOWARDS vs. FROM:</strong>
+          <span><strong>Credited to</strong> = destination account where funds/points land. <strong>Reflected in</strong> = visibility inside an account, statement, or record. <strong>Made towards</strong> = payment settling credit card dues/outstanding balance. <strong>Debited / Deducted from</strong> = source bank account from which funds exited.</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Preposition</th>
+                <th>Relationship / Logic</th>
+                <th>Correct Banking Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Of</strong></td><td>Ownership / noun-to-noun link</td><td>Payment status <strong>of</strong> your card · Reversal <strong>of</strong> the annual fee</td></tr>
+              <tr><td><strong>On</strong></td><td>Charges, activity, or limit on card</td><td>Fee charged <strong>on</strong> your card · Available credit limit <strong>on</strong> your card</td></tr>
+              <tr><td><strong>In</strong></td><td>Visibility inside account / statement / records</td><td>Payment reflected <strong>in</strong> your account · Discrepancy <strong>in</strong> records</td></tr>
+              <tr><td><strong>To</strong></td><td>Destination of credit / forwarding</td><td>Refund credited <strong>to</strong> your account · Forwarded <strong>to</strong> the concerned team</td></tr>
+              <tr><td><strong>Towards</strong></td><td>Payment made to settle dues</td><td>Payment made <strong>towards</strong> your credit card / outstanding balance</td></tr>
+              <tr><td><strong>For</strong></td><td>Purpose or requested noun outcome</td><td>Request <strong>for</strong> a refund · Request <strong>for</strong> a replacement card</td></tr>
+              <tr><td><strong>With</strong></td><td>Difficulty or association</td><td>Difficulty <strong>with</strong> card usage · Benefits associated <strong>with</strong> your card</td></tr>
+              <tr><td><strong>From</strong></td><td>Source or deduction</td><td>Amount deducted <strong>from</strong> your bank account · Expected <strong>from</strong> merchant</td></tr>
+              <tr><td><strong>By</strong></td><td>Agent / entity performing action</td><td>Refund initiated <strong>by</strong> the merchant · Charges applied <strong>by</strong> issuer</td></tr>
+              <tr><td><strong>Into</strong></td><td>Conversion to another form</td><td>Conversion of transaction <strong>into</strong> EMI</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mini-Drill A -->
+        <div class="drill-card" id="drill-group-prep">
+          <div class="card-title-row">
+            <strong>Quick-Check Mini-Drill A: Fix the Preposition</strong>
+            <span class="dossier-meta">Instant Check · 3 Questions</span>
+          </div>
+          <div id="mini-drills-prep"></div>
+        </div>
+      </div>
+
+      <!-- SUB-MODULE B: REQUEST FOR vs REQUEST TO + ARTICLES -->
+      <div class="figure-card">
+        <div class="card-title-row">
+          <h3 class="card-heading">B. Grammar Mechanics: “Request for” vs. “Request to” &amp; Articles</h3>
+          <span class="tag">Module 4</span>
+        </div>
+
+        <div class="compare-pair">
+          <div class="compare-box compare-box--wrong">
+            <span class="compare-label">Grammatical Mismatch</span>
+            <p>“Request <strong>for close</strong> your card”</p>
+            <p>“Request <strong>to closure</strong> your card”</p>
+            <p>“Request <strong>for reverse</strong> the fee”</p>
+            <p>“Request for refund of amount” <em>(missing articles)</em></p>
+          </div>
+          <div class="compare-box compare-box--right">
+            <span class="compare-label">Matched Structure</span>
+            <p>“Request <strong>for the closure</strong> of your card” <em>(for + noun)</em></p>
+            <p>“Request <strong>to close</strong> your card” <em>(to + V1 base verb)</em></p>
+            <p>“Request <strong>to reverse</strong> the fee” / “<strong>for the reversal</strong> of the fee”</p>
+            <p>“Request for <strong>a</strong> refund of <strong>the</strong> amount”</p>
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <strong>Professional Preference &amp; Articles Rule:</strong>
+          <span>When both structures are correct, prefer the shorter, more natural phrasing (e.g., <em>“request to update your address”</em> over <em>“request for the updation of your registered address”</em>). Use <strong>a</strong> for non-specific items (<em>a refund, a replacement card</em>), <strong>an</strong> before vowel sounds (<em>an enhancement, an increase, an update</em>), and <strong>the</strong> for specific identified items (<em>the annual fee, the disputed transaction</em>).</span>
+        </div>
+
+        <details class="collapsible">
+          <summary>
+            <span>Searchable 28 Verb-to-Noun Conversion &amp; Sentence Pair Bank</span>
+            <span class="summary-chevron">Expand / Collapse</span>
+          </summary>
+          <div class="collapsible-body">
+            <div class="field-group">
+              <label class="field-label" for="verb-search">Filter Verb or Noun</label>
+              <input class="input-control" id="verb-search" type="text" placeholder="Type e.g. reverse, closure, foreclose, block..." oninput="renderVerbBank()">
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Verb (Request to + V1)</th>
+                    <th>Noun (Request for + Noun)</th>
+                    <th>Natural Pair Example</th>
+                  </tr>
+                </thead>
+                <tbody id="verb-bank-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- Mini-Drill B -->
+        <div class="drill-card">
+          <div class="card-title-row">
+            <strong>Quick-Check Mini-Drill B: Request for vs. Request to</strong>
+            <span class="dossier-meta">Instant Check · 3 Questions</span>
+          </div>
+          <div id="mini-drills-req"></div>
+        </div>
+      </div>
+
+      <!-- SUB-MODULE C: NATURAL PROFESSIONAL VOCABULARY -->
+      <div class="figure-card">
+        <div class="card-title-row">
+          <h3 class="card-heading">C. Robotic / Wordy English → Natural Professional English</h3>
+          <span class="tag tag-slate">Module 5.3 &amp; 5.4</span>
+        </div>
+
+        <div class="card-grid">
+          <div class="aside-box">
+            <strong>1. Use Precise Verbs</strong>
+            <span>Use <em>credited</em> for refunds/points arriving in an account, and <em>reflected</em> for entries appearing in a statement.</span>
+          </div>
+          <div class="aside-box">
+            <strong>2. Cut Redundant Words</strong>
+            <span>Use <em>reply</em> (not <em>revert back</em>), <em>update</em> (not <em>updation</em>), and <em>credit card upgrade</em> (not <em>upgradation</em>).</span>
+          </div>
+          <div class="aside-box">
+            <strong>3. Bill vs. Statement</strong>
+            <span>Use <em>bill / amount due / outstanding balance</em> for payment dues; use <em>statement</em> for the billing-cycle transaction document.</span>
+          </div>
+        </div>
+
+        <details class="collapsible">
+          <summary>
+            <span>Browse Full 40-Phrase Natural Vocabulary Swap Table</span>
+            <span class="summary-chevron">Expand / Collapse</span>
+          </summary>
+          <div class="collapsible-body">
+            <div class="field-group">
+              <label class="field-label" for="vocab-search">Search Phrases</label>
+              <input class="input-control" id="vocab-search" type="text" placeholder="Search e.g. revert, updation, needful, bill..." oninput="renderVocabTable()">
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Less Natural / Wordy Expression</th>
+                    <th>Preferred Professional English</th>
+                  </tr>
+                </thead>
+                <tbody id="vocab-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- Mini-Drill C -->
+        <div class="drill-card">
+          <div class="card-title-row">
+            <strong>Quick-Check Mini-Drill C: Choose the Natural Phrase</strong>
+            <span class="dossier-meta">Instant Check · 3 Questions</span>
+          </div>
+          <div id="mini-drills-vocab"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: SCENARIOS & KNOWLEDGE QUADRANT                 -->
+    <!-- ========================================================= -->
+    <section id="panel-scenarios" class="section-panel" aria-labelledby="heading-scenarios">
+      <div class="section-header-block">
+        <div>
+          <h2 id="heading-scenarios" class="section-title">03 · Complex Scenario Simulator &amp; Knowledge Quadrant</h2>
+          <p class="section-deck">Step through the Knowledge Quadrant decision tree for unfamiliar emails, then explore handling strategies for high-risk scenarios.</p>
+        </div>
+        <span class="tag">Modules 5, 6 &amp; 7</span>
+      </div>
+
+      <!-- Interactive Knowledge Quadrant Decision Tree & Explorer -->
+      <div class="figure-card">
+        <div class="card-title-row">
+          <h3 class="card-heading">Knowledge Quadrant Decision Tree &amp; Explorer</h3>
+          <span class="dossier-meta">CRM Training Adaptation</span>
+        </div>
+
+        <div class="decision-tree">
+          <div class="field-label">Interactive Triage Simulator — Answer to Route the Email:</div>
+          <div id="tree-prompt" style="font-weight: 600;">Step 1: Are the customer’s concern and all relevant details clearly stated in the email?</div>
+          <div class="tree-step-row" id="tree-buttons">
+            <button type="button" class="btn btn-primary" onclick="stepDecisionTree('clear_yes')">Yes — Concern &amp; details are clear</button>
+            <button type="button" class="btn btn-secondary" onclick="stepDecisionTree('clear_no')">No — Something is missing or unclear</button>
+          </div>
+          <div id="tree-result" class="feedback-banner"></div>
+        </div>
+
+        <div class="quadrant-grid" role="group" aria-label="Knowledge Quadrants">
+          <button type="button" class="quad-btn is-active" id="quad-btn-q1" onclick="selectQuadrant('q1')">
+            <span class="index-num">Q1 · Known Knowns</span>
+            <strong>“I know what I know”</strong>
+            <span class="quad-sub">Direct acknowledgement · All details present</span>
+          </button>
+          <button type="button" class="quad-btn" id="quad-btn-q2" onclick="selectQuadrant('q2')">
+            <span class="index-num">Q2 · Known Unknowns</span>
+            <strong>“I know what I don’t know”</strong>
+            <span class="quad-sub">Acknowledge &amp; clarify known missing details</span>
+          </button>
+          <button type="button" class="quad-btn" id="quad-btn-q3" onclick="selectQuadrant('q3')">
+            <span class="index-num">Q3 · Unknown Knowns</span>
+            <strong>“I didn’t realize what I already know”</strong>
+            <span class="quad-sub">Review thread/records first · Resolve pronouns</span>
+          </button>
+          <button type="button" class="quad-btn" id="quad-btn-q4" onclick="selectQuadrant('q4')">
+            <span class="index-num">Q4 · Unknown Unknowns</span>
+            <strong>“I don’t know what I don’t know”</strong>
+            <span class="quad-sub">Neutral acknowledgement &amp; open investigation</span>
+          </button>
+        </div>
+
+        <div id="quadrant-detail" class="aside-box">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Security Rules when asking for details -->
+        <details class="collapsible">
+          <summary>
+            <span>Security &amp; Confidentiality Rules When Requesting Clarification (Module 6.8)</span>
+            <span class="summary-chevron">Expand / Collapse</span>
+          </summary>
+          <div class="collapsible-body">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Information Type</th>
+                    <th>Handling Rule</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Payment amount &amp; date</strong></td><td><span class="tag tag-positive">Permitted</span> Request only when needed and per SOP.</td></tr>
+                  <tr><td><strong>Transaction reference</strong></td><td><span class="tag tag-slate">Secure Channel Only</span> Request only via approved secure process.</td></tr>
+                  <tr><td><strong>Non-sensitive error text</strong></td><td><span class="tag tag-positive">Permitted</span> Request relevant non-sensitive error message.</td></tr>
+                  <tr><td><strong>Screenshots / recordings</strong></td><td><span class="tag">SOP Restricted</span> Only if approved; ask customer to redact sensitive details. Avoid screen recordings by default.</td></tr>
+                  <tr><td><strong>OTP, PIN, CVV, Password, Full Card</strong></td><td><span class="tag tag-error">NEVER REQUEST</span> Strictly prohibited. Always remind customers not to share authentication secrets.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Selectable Complex Scenario Tabs -->
+      <div class="figure-card">
+        <div class="card-title-row">
+          <h3 class="card-heading">Complex Scenario Simulator &amp; Template Bank</h3>
+          <span class="dossier-meta">Select a Scenario Tab</span>
+        </div>
+
+        <div class="subtab-strip" role="tablist" aria-label="Complex Scenarios">
+          <button type="button" class="subtab-btn is-active" id="scen-tab-negative" onclick="selectScenario('negative')">Negative Acknowledgements</button>
+          <button type="button" class="subtab-btn" id="scen-tab-multi" onclick="selectScenario('multi')">Multi-Concern Emails</button>
+          <button type="button" class="subtab-btn" id="scen-tab-claims" onclick="selectScenario('claims')">Follow-ups &amp; Unverified Claims</button>
+          <button type="button" class="subtab-btn" id="scen-tab-fraud" onclick="selectScenario('fraud')">Unrecognized Transactions</button>
+          <button type="button" class="subtab-btn" id="scen-tab-tech" onclick="selectScenario('tech')">Technical Difficulties</button>
+        </div>
+
+        <div id="scenario-content">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: EMPATHY & QA AUDIT LAB (PRACTICE ZONE)         -->
+    <!-- ========================================================= -->
+    <section id="panel-qa" class="section-panel" aria-labelledby="heading-qa">
+      <div class="section-header-block">
+        <div>
+          <h2 id="heading-qa" class="section-title">04 · Empathy &amp; QA Audit Lab (Practice Zone)</h2>
+          <p class="section-deck">Inspect trainee drafts against incoming customer emails. Check every defect you spot, then reveal the QA score and model answer.</p>
+        </div>
+        <span class="tag">10-Point QA &amp; Empathy Calibration</span>
+      </div>
+
+      <!-- Case Selector -->
+      <div class="figure-card">
+        <div class="card-title-row">
+          <h3 class="card-heading">Select Audit Practice Case</h3>
+          <span class="dossier-meta" id="qa-case-counter">Case 1 of 6</span>
+        </div>
+
+        <div class="subtab-strip" id="qa-case-tabs" role="tablist" aria-label="QA Practice Cases">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="split-grid">
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="email-card">
+              <span class="field-label">Incoming Customer Email</span>
+              <p id="qa-customer-email" style="margin:0;"></p>
+              <span class="dossier-meta" id="qa-email-meta"></span>
+            </div>
+
+            <div>
+              <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">Trainee’s Draft Acknowledgement (Audit This)</span>
+              <div class="draft-audit-box" id="qa-trainee-draft"></div>
+            </div>
+          </div>
+
+          <div style="display:grid; gap:var(--space-md);">
+            <span class="field-label">Clickable QA Defect Checklist — Spot All Errors in the Draft:</span>
+            <div class="qa-checklist" id="qa-checklist-box">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="evaluateQaCase()">Check My Audit &amp; Reveal Model Answer</button>
+              <button type="button" class="btn btn-secondary" onclick="resetCurrentQaCase()">Clear Checks</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Model Answer Reveal Panel -->
+        <div id="qa-reveal-panel" style="display:none; gap:var(--space-md); border-top:var(--section-rule); padding-top:var(--space-md);">
+          <div id="qa-audit-score-banner" class="feedback-banner is-visible"></div>
+          <div class="compare-pair">
+            <div class="compare-box compare-box--right">
+              <span class="compare-label">Model Acknowledgement &amp; Empathy</span>
+              <p id="qa-model-answer" style="margin:0; font-weight:600;"></p>
+            </div>
+            <div class="aside-box" style="border-top:0; border:1px solid var(--outline-variant); border-radius:var(--rounded);">
+              <span class="compare-label" style="color:var(--secondary);">QA Explanation &amp; Rule Breakdown</span>
+              <div id="qa-explanation"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Reference: Empathy Calibration Matrix & 30 Instant Mark-Deduction Mistakes -->
+      <details class="collapsible">
+        <summary>
+          <span>Reference: Empathy Calibration Matrix &amp; Mistakes to Avoid (Module 8)</span>
+          <span class="summary-chevron">Expand / Collapse</span>
+        </summary>
+        <div class="collapsible-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Customer Situation</th>
+                  <th>Empathy</th>
+                  <th>Apology</th>
+                  <th>Calibration Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Available credit limit / Reward points enquiry</td><td>Not normally needed</td><td>No</td><td>Use gratitude: <em>“Thank you for your enquiry regarding...”</em></td></tr>
+                <tr><td>Card replacement request</td><td>Situation-dependent</td><td>If inconvenienced</td><td>Add empathy only if damage/loss caused hardship.</td></tr>
+                <tr><td>Missing payment / Missing refund</td><td>Useful</td><td>When relevant</td><td>Acknowledge concern clearly; never promise outcome.</td></tr>
+                <tr><td>Repeated unresolved complaint / Delayed reply</td><td>Important</td><td>Often appropriate</td><td><em>“We understand your disappointment and regret the inconvenience...”</em></td></tr>
+                <tr><td>Reported unrecognized transaction</td><td>Important</td><td>Situation-aware</td><td><em>“We understand how concerning this situation can be.”</em></td></tr>
+                <tr><td>Customer appreciation</td><td>Express gratitude</td><td>No</td><td>Thank the customer warmly.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="compare-pair">
+            <div class="compare-box compare-box--wrong">
+              <span class="compare-label">Empathy Mistakes to Avoid</span>
+              <p>• “We know exactly how you feel.”</p>
+              <p>• “Calm down, we will help you.”</p>
+              <p>• “We are extremely, deeply and sincerely sorry.”</p>
+              <p>• “Do not worry, everything will be resolved.”</p>
+              <p>• “We guarantee that this will never happen again.”</p>
+            </div>
+            <div class="compare-box compare-box--right">
+              <span class="compare-label">Professional Empathy Standard</span>
+              <p>• “We understand your concern regarding this matter.”</p>
+              <p>• “We understand your frustration regarding the repeated follow-ups.”</p>
+              <p>• “We sincerely apologize for the inconvenience.”</p>
+              <p>• “We appreciate your patience while your concern is being reviewed.”</p>
+              <p>• “We regret the inconvenience caused to you.”</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="collapsible">
+        <summary>
+          <span>Reference: 30 Instant Mark-Deduction Rubric Traps (Module 10.3)</span>
+          <span class="summary-chevron">Expand / Collapse</span>
+        </summary>
+        <div class="collapsible-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>#</th><th>Common Mistake</th><th>Correct Approach</th></tr>
+              </thead>
+              <tbody id="mistakes-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: QUICK REVISION FLASHCARDS & MASTERY QUIZ       -->
+    <!-- ========================================================= -->
+    <section id="panel-quiz" class="section-panel" aria-labelledby="heading-quiz">
+      <div class="section-header-block">
+        <div>
+          <h2 id="heading-quiz" class="section-title">05 · Quick Revision Flashcards &amp; Mastery Quiz</h2>
+          <p class="section-deck">Flip through high-yield rules for rapid recall, then test retention with the 12-question Mastery Quiz.</p>
+        </div>
+        <span class="tag tag-positive">Active Recall Zone</span>
+      </div>
+
+      <div class="split-grid">
+        <!-- Flashcard Deck -->
+        <div class="figure-card">
+          <div class="card-title-row">
+            <h3 class="card-heading">Revision Flashcards</h3>
+            <span class="dossier-meta" id="fc-counter">Card 1 of 15</span>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:end;">
+            <div class="field-group" style="min-width:220px;">
+              <label class="field-label" for="fc-filter">Deck Filter</label>
+              <select class="select-control" id="fc-filter" onchange="filterFlashcards()">
+                <option value="all">All Rules (15)</option>
+                <option value="Architecture">Architecture &amp; Dates</option>
+                <option value="Grammar">Prepositions &amp; Grammar</option>
+                <option value="Quadrants">Knowledge Quadrants</option>
+                <option value="QA">Empathy, Claims &amp; Security</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="shuffleFlashcards()">Shuffle</button>
+          </div>
+
+          <div class="flashcard-stage">
+            <button type="button" class="flashcard" id="flashcard-btn" onclick="flipFlashcard()" aria-label="Flip flashcard">
+              <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                <span class="flashcard-face-label" id="fc-face-label">Question / Prompt · Click to Flip</span>
+                <span class="tag" id="fc-category-tag">Architecture</span>
+              </div>
+              <p class="flashcard-text" id="fc-text"></p>
+              <span class="dossier-meta" id="fc-hint">Click card to reveal rule</span>
+            </button>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); align-items:center;">
+            <div style="display:flex; gap:var(--space-sm);">
+              <button type="button" class="btn btn-secondary" onclick="prevFlashcard()">Previous</button>
+              <button type="button" class="btn btn-secondary" onclick="nextFlashcard()">Next</button>
+            </div>
+            <div style="display:flex; gap:var(--space-sm);">
+              <button type="button" class="btn btn-accent" id="btn-fc-master" onclick="toggleMasteredCard()">Mark as Mastered</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mastery Quiz -->
+        <div class="figure-card">
+          <div class="card-title-row">
+            <h3 class="card-heading">Mastery Retention Quiz</h3>
+            <span class="dossier-meta" id="quiz-progress-label">Question 1 of 12</span>
+          </div>
+
+          <div id="quiz-body" style="display:grid; gap:var(--space-md);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span class="tag tag-slate" id="quiz-skill-tag">Sentence Formation</span>
+              <span class="dossier-meta" id="quiz-running-score">Score: 0 / 12</span>
+            </div>
+
+            <h4 id="quiz-question" style="margin:0; font-family:var(--font-headline); font-size:var(--subhead-size); line-height:1.35;"></h4>
+
+            <div id="quiz-options" style="display:grid; gap:var(--space-sm);"></div>
+
+            <div id="quiz-feedback" class="feedback-banner"></div>
+
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm);">
+              <div style="display:flex; gap:var(--space-sm);">
+                <button type="button" class="btn btn-secondary" onclick="prevQuizQuestion()">Previous</button>
+                <button type="button" class="btn btn-primary" onclick="nextQuizQuestion()">Next Question</button>
+              </div>
+              <button type="button" class="btn btn-secondary" id="btn-quiz-retry" onclick="retryQuiz(this)">Restart Quiz</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <span>Source Basis: BOBCARD Acknowledgement Mastery Complete Banking &amp; Corporate Email Writing Study Notes (Modules 1–10).</span>
+      <span>Practice environment · Follow official company SOPs and security rules in live customer handling.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       DATA STORES (Strictly grounded in source study notes)
+       ===================================================================== */
+    const ANATOMY_COMPONENTS = [
+      {
+        id: 'ref',
+        label: '1. Reference',
+        snippet: `This is with reference to your email`,
+        purpose: `Establishes the connection between the customer's incoming communication and your reply.`,
+        includeRule: `Include in formal replies; may be omitted when using a natural alternative opening like "We understand your concern..." or "Thank you for bringing this matter to our attention."`,
+        wrong: `Writing "This is with reference to your email" for a repeated complaint when follow-up context is known, or starting lowercase ("this is...").`,
+        right: `Match reference noun to communication type: New email → "Your email" · Request → "Your request" · Question → "Your enquiry" · Complaint → "Your concern" · Repeated email → "Your follow-up email" · Earlier thread → "Our previous communication" · Feedback → "Your feedback".`
+      },
+      {
+        id: 'date',
+        label: '2. Date',
+        snippet: `dated 20 December 2026`,
+        purpose: `Identifies the exact incoming email date when multiple communications exist.`,
+        includeRule: `Include when available and relevant. Omit if missing — NEVER invent a date or leave [Date] placeholders.`,
+        wrong: `"This is with reference to your email regarding dated 20 December 2026 the payment status."`,
+        right: `"This is with reference to your email dated 20 December 2026 regarding the payment made on 17 December 2026." (Use "dated" before email date; use "on" before payment/transaction date.)`
+      },
+      {
+        id: 'concern',
+        label: '3. Concern',
+        snippet: `regarding the reversal of the annual fee`,
+        purpose: `The most critical component — translates the customer's informal wording into a clear, neutral banking concern.`,
+        includeRule: `ALWAYS include. Never omit.`,
+        wrong: `Copying the customer's entire informal sentence ("I want my money back" / "My points are missing") verbatim.`,
+        right: `Convert to professional banking phrases: "Request for a refund" · "Request for credit card closure" · "Non-credit of reward points" · "Payment not being reflected" · "Credit limit enhancement" · "Difficulties using the credit card".`
+      },
+      {
+        id: 'amount',
+        label: '4. Amount',
+        snippet: `of ₹1,500`,
+        purpose: `Specifies the financial figure when the concern involves a specific payment, fee, refund, or transaction.`,
+        includeRule: `Include for specific financial concerns when available. Omit for general enquiries. NEVER invent an amount or leave [Amount].`,
+        wrong: `"This is with reference to your request for the reversal of the late payment fee of [Amount]."` ,
+        right: `"This is with reference to your request for the reversal of the late payment fee of ₹1,000." (Also: Payment of ₹8,500 · Annual fee of ₹1,500 · Refund of ₹2,400 · Transaction of ₹3,800.)`
+      },
+      {
+        id: 'connection',
+        label: '5. Card Connection',
+        snippet: `charged on your BOBCARD credit card`,
+        purpose: `Clarifies the exact banking relationship between the concern and the card, account, or statement.`,
+        includeRule: `Include using exact collocations instead of vague "connected to".`,
+        wrong: `"Annual fee connected to your Bob Card." (Vague preposition + wrong brand casing.)`,
+        right: `Fee: "charged on your credit card" · Payment: "made towards your credit card" · Points: "credited to your account" · Transaction: "reflected in your credit card statement" · Benefits: "associated with your credit card". Always capitalize BOBCARD.`
+      },
+      {
+        id: 'identifier',
+        label: '6. Masked Card Identifier',
+        snippet: `ending with 3850.`,
+        purpose: `Identifies the exact card account safely without exposing full card numbers.`,
+        includeRule: `Include last four digits ONLY when available, relevant, and permitted by the approved communication format.`,
+        wrong: `Inventing last 4 digits when unavailable, writing wrong digits, or asking for full card details in ordinary email.`,
+        right: `"your BOBCARD credit card ending with 3850." ("ending in 3850" is also valid English.)`
+      },
+      {
+        id: 'empathy',
+        label: '7. Empathy (Optional)',
+        snippet: `We regret the inconvenience caused to you.`,
+        purpose: `Recognizes customer difficulty, delay, or frustration respectfully.`,
+        includeRule: `Include for complaints, inconvenience, delays, or follow-ups. Omit in routine information enquiries (like credit limit checks). Write as a separate sentence to keep the acknowledgement concise.`,
+        wrong: `Adding "We regret the inconvenience caused to you" to a simple enquiry asking for available credit limit, or writing "We deeply, extremely apologize."`,
+        right: `Routine enquiry: "Thank you for your enquiry regarding the available credit limit on your credit card." Complaint: "We understand your concern and regret the inconvenience caused to you."`
+      }
+    ];
+
+    const MINI_DRILLS = {
+      prep: [
+        {
+          id: 'prep1',
+          prompt: `1. Select the natural phrasing for an annual fee:`,
+          options: [
+            `Annual fee connected to your BOBCARD credit card`,
+            `Annual fee charged on your BOBCARD credit card`,
+            `Annual fee credited in your BOBCARD credit card`
+          ],
+          correct: 1,
+          explanation: `Fees are "charged on" a credit card (or "applied to" an account). "Connected to" is vague in banking English.`
+        },
+        {
+          id: 'prep2',
+          prompt: `2. Which sentence uses "in" and "to" accurately?`,
+          options: [
+            `The refund has not been credited in your account, nor is the payment reflected to your statement.`,
+            `The refund has not been credited to your account, nor is the payment reflected in your statement.`,
+            `The refund has not been reflected towards your account.`
+          ],
+          correct: 1,
+          explanation: `Use "credited to" for destination accounts and "reflected in" for visibility inside a statement or account record.`
+        },
+        {
+          id: 'prep3',
+          prompt: `3. Fix the prepositions: "The amount was debited ___ your bank account but is not reflected ___ your credit card account."`,
+          options: [
+            `from ... in`,
+            `by ... to`,
+            `from ... on`
+          ],
+          correct: 0,
+          explanation: `Money leaves a source account ("debited from") and appears inside the card record ("reflected in").`
+        }
+      ],
+      req: [
+        {
+          id: 'req1',
+          prompt: `1. Choose the grammatically correct sentence:`,
+          options: [
+            `This is with reference to your request for close your credit card.`,
+            `This is with reference to your request to closure your credit card.`,
+            `This is with reference to your request for the closure of your credit card.`
+          ],
+          correct: 2,
+          explanation: `"Request for" takes a noun ("the closure of"); "request to" takes a base verb ("close").`
+        },
+        {
+          id: 'req2',
+          prompt: `2. Which option is shorter and more natural in modern banking English?`,
+          options: [
+            `Your request for the updation of your registered address`,
+            `Your request to update your registered address`,
+            `Your request for update your registered address`
+          ],
+          correct: 1,
+          explanation: `"Your request to update your registered address" avoids the non-standard word "updation" and keeps the verb direct.`
+        },
+        {
+          id: 'req3',
+          prompt: `3. Pick the grammatically complete sentence with proper articles:`,
+          options: [
+            `We acknowledge your request for refund of amount.`,
+            `We acknowledge your request for a refund of the excess payment.`,
+            `We acknowledge your request to a refund of excess payment.`
+          ],
+          correct: 1,
+          explanation: `Use "a" before non-specific singular nouns ("a refund") and "the" before specific identified nouns ("the excess payment").`
+        }
+      ],
+      vocab: [
+        {
+          id: 'voc1',
+          prompt: `1. Replace the robotic expression: "Kindly revert back at the earliest."`,
+          options: [
+            `Kindly do the needful at the earliest.`,
+            `Please respond as soon as possible.`,
+            `Please intimate us back quickly.`
+          ],
+          correct: 1,
+          explanation: `"Revert back" is redundant; "Please respond as soon as possible" (or "Kindly reply") is clear and natural.`
+        },
+        {
+          id: 'voc2',
+          prompt: `2. Replace: "We acknowledge the non-receipt of refund in your account."`,
+          options: [
+            `We acknowledge that refund amount has not come.`,
+            `We acknowledge your concern regarding the refund not being credited to your account.`,
+            `We acknowledge non-reflection of the refund.`
+          ],
+          correct: 1,
+          explanation: `Use "non-receipt" for items delivered to the customer (statement, card, OTP), and "not being credited to" / "non-credit of" for refunds and points.`
+        },
+        {
+          id: 'voc3',
+          prompt: `3. A customer says their November PDF statement never arrived. Which phrase fits best?`,
+          options: [
+            `The non-receipt of your November credit card statement`,
+            `The non-credit of your November credit card bill`,
+            `The pending status of your bill updation`
+          ],
+          correct: 0,
+          explanation: `Use "statement" for the billing-cycle document and "non-receipt of" when an expected document was not received.`
+        }
+      ]
+    };
+
+    const VERB_NOUN_BANK = [
+      { verb: `Reverse`, noun: `Reversal`, pair: `request to reverse the charges / request for the reversal of charges` },
+      { verb: `Close`, noun: `Closure`, pair: `request to close your card / request for card closure` },
+      { verb: `Replace`, noun: `Replacement`, pair: `request to replace your card / request for card replacement` },
+      { verb: `Enhance`, noun: `Enhancement`, pair: `request to enhance your credit limit / request for credit limit enhancement` },
+      { verb: `Reduce`, noun: `Reduction`, pair: `request to reduce your credit limit / request for a reduction in your credit limit` },
+      { verb: `Increase`, noun: `Increase`, pair: `request to increase your credit limit / request for an increase in your credit limit` },
+      { verb: `Decrease`, noun: `Decrease`, pair: `request to decrease your credit limit / request for a decrease in your credit limit` },
+      { verb: `Cancel`, noun: `Cancellation`, pair: `request to cancel the EMI plan / request for cancellation of the EMI plan` },
+      { verb: `Convert`, noun: `Conversion`, pair: `request to convert the transaction into EMI / request for conversion of the transaction into EMI` },
+      { verb: `Renew`, noun: `Renewal`, pair: `request to renew your credit card / request for credit card renewal` },
+      { verb: `Activate`, noun: `Activation`, pair: `request to activate your card / request for card activation` },
+      { verb: `Deactivate`, noun: `Deactivation`, pair: `request to deactivate your card / request for card deactivation` },
+      { verb: `Verify`, noun: `Verification`, pair: `request to verify the documents / request for document verification` },
+      { verb: `Redeem`, noun: `Redemption`, pair: `request to redeem your reward points / request for redemption of reward points` },
+      { verb: `Register`, noun: `Registration`, pair: `request to register your mobile number / request for registration of your mobile number` },
+      { verb: `Deliver`, noun: `Delivery`, pair: `request to deliver your replacement card / request for delivery of your replacement card` },
+      { verb: `Update`, noun: `Update`, pair: `request to update your registered address / request for an update to your registered address` },
+      { verb: `Correct`, noun: `Correction`, pair: `request to correct your registered name / request for a correction to your registered name` },
+      { verb: `Approve`, noun: `Approval`, pair: `request to approve your application / request for approval of your application` },
+      { verb: `Refund`, noun: `Refund`, pair: `request to refund the excess payment / request for a refund of the excess payment` },
+      { verb: `Resolve`, noun: `Resolution`, pair: `request to resolve the issue / request for resolution of the issue` },
+      { verb: `Review`, noun: `Review`, pair: `request to review your account / request for a review of your account` },
+      { verb: `Confirm`, noun: `Confirmation`, pair: `request to confirm your payment / request for confirmation of your payment` },
+      { verb: `Investigate`, noun: `Investigation`, pair: `request to investigate the transaction / request for an investigation into the transaction` },
+      { verb: `Rectify`, noun: `Rectification`, pair: `request to rectify the discrepancy / request for rectification of the discrepancy` },
+      { verb: `Reimburse`, noun: `Reimbursement`, pair: `request to reimburse the amount / request for reimbursement of the amount` },
+      { verb: `Foreclose`, noun: `Foreclosure`, pair: `request to foreclose your EMI plan / request for foreclosure of your EMI plan` },
+      { verb: `Block`, noun: `Blocking`, pair: `request to block your credit card / request for the blocking of your credit card` }
+    ];
+
+    const VOCAB_SWAPS = [
+      [`Updation of mobile number`, `Update of the registered mobile number`],
+      [`Non-reflection of the payment`, `Payment not being reflected`],
+      [`Non-receipt of refund in your account`, `Refund not being credited to your account`],
+      [`Non-receipt of reward points`, `Non-credit of reward points`],
+      [`Ongoing email thread`, `Follow-up email`],
+      [`Payment status connected to your card`, `Payment status of your credit card`],
+      [`Charges levied on your card`, `Charges applied to your account / charged on your card`],
+      [`Accommodate your request`, `Approve or fulfil your request`],
+      [`Kindly do the needful`, `Kindly take the following action`],
+      [`Kindly revert back`, `Kindly reply`],
+      [`Kindly revert at the earliest`, `Please respond as soon as possible`],
+      [`Please intimate us`, `Please inform us`],
+      [`We would like to bring to your kind notice`, `We would like to inform you`],
+      [`The aforementioned issue`, `The issue mentioned above`],
+      [`With regard to the same`, `Regarding this matter`],
+      [`As per our telephonic conversation`, `Following our phone conversation`],
+      [`Credit card upgradation`, `Credit card upgrade`],
+      [`Regarding closure of the same`, `Regarding the closure of your credit card`],
+      [`Payment done by you`, `Payment made by you`],
+      [`Amount showing in your bill`, `Amount reflected in your statement`],
+      [`Refund not updated`, `Refund not yet credited`],
+      [`Customer has not got the statement`, `You have not received your statement`],
+      [`Issue is not sorted out`, `The issue remains unresolved`],
+      [`Request is under process`, `Your request is being processed`],
+      [`Request is under checking`, `Your request is under review`],
+      [`Problem in login`, `Difficulty logging in`],
+      [`Not able to access application`, `Unable to access the application`],
+      [`Kindly share us the details`, `Kindly share the details with us`],
+      [`Kindly provide us the details`, `Kindly provide us with the details`],
+      [`Incorrect details are showing`, `Incorrect details are displayed`],
+      [`Card is not working properly`, `You are experiencing difficulties using your card`],
+      [`I am having problem in payment`, `I am experiencing difficulty making a payment`],
+      [`Refund amount has not come`, `The refund has not been credited`],
+      [`Limit is not getting increased`, `Your credit limit has not been increased`],
+      [`High amount showing in bill`, `Higher-than-expected amount reflected in your statement`],
+      [`Repeat complaint again`, `Follow-up complaint`],
+      [`Request for increasing the limit`, `Request to increase the credit limit`],
+      [`We deeply and sincerely apologize for the inconvenience faced`, `We sincerely apologize for the inconvenience`],
+      [`Your issue is pending from long time`, `Your concern remains unresolved`],
+      [`We understand your problem very well`, `We understand your concern`]
+    ];
+
+    const QUADRANT_DATA = {
+      q1: {
+        title: `Quadrant 1 — Known Knowns (“I know what I know”)`,
+        definition: `The customer’s intention and concern are clear, and all relevant information is available.`,
+        indicators: `Exact concern stated · Requested action clear · No major ambiguity · Information sufficient.`,
+        strategy: `1. Identify concern → 2. Select exact banking vocabulary → 3. Write direct acknowledgement → 4. Include relevant verified details.`,
+        starter: `This is with reference to your request for...`,
+        exampleCustomer: `“Dear Team, I would like to request a replacement for my damaged credit card ending with 3850. Regards, Rahul Sharma”`,
+        exampleAck: `“This is with reference to your request for the replacement of your damaged BOBCARD credit card ending with 3850.”`,
+        note: `Understanding a replacement request is distinct from verifying eligibility for replacement.`
+      },
+      q2: {
+        title: `Quadrant 2 — Known Unknowns (“I know what I don’t know”)`,
+        definition: `The main concern is clear, but specific information required for resolution is missing—and you know exactly what is missing.`,
+        indicators: `Payment not reflected without reference/amount/date · Disputed transaction without identifying details · Pending refund without merchant info.`,
+        strategy: `1. Acknowledge the known concern → 2. Identify missing details → 3. Check existing records first → 4. Request permitted details via secure channel → 5. Never assume outcomes.`,
+        starter: `We understand your concern regarding... + Forward clarification`,
+        exampleCustomer: `“Dear Team, I have made a payment towards my credit card, but it is still not reflecting in my account.”`,
+        exampleAck: `“We understand your concern regarding the payment not being reflected in your credit card account.”`,
+        note: `Forward Clarification (kept separate from acknowledgement): “To assist you further, kindly share the payment amount, payment date and permitted transaction reference details through the prescribed secure channel.”`
+      },
+      q3: {
+        title: `Quadrant 3 — Unknown Knowns (“I didn’t realize what I already know”)`,
+        definition: `Information appears missing at first glance, but it already exists in the email thread, case notes, or authorized account records.`,
+        indicators: `Vague pronouns or references: “I still haven’t received it” · “My problem is not resolved” · “As discussed earlier” · “Following up on the same issue”.`,
+        strategy: `1. Read the complete email thread → 2. Identify previous communication → 3. Check authorized records → 4. Replace “it/same issue” with the actual concern → 5. Never re-ask for sufficient details already provided.`,
+        starter: `This is with reference to your follow-up email regarding...`,
+        exampleCustomer: `Current email: “Dear Team, I still haven’t received it. Kindly check.” (Previous email: requested copy of November statement.)`,
+        exampleAck: `“This is with reference to your follow-up email regarding the non-receipt of your November credit card statement.”`,
+        note: `This tests observation and attention—not just grammar.`
+      },
+      q4: {
+        title: `Quadrant 4 — Unknown Unknowns (“I don’t know what I don’t know”)`,
+        definition: `An unfamiliar situation where initial knowledge is insufficient—neither the exact nature of the problem nor the investigation requirements are fully clear yet.`,
+        indicators: `Unfamiliar app behavior · New/unusual error · Customer cannot describe what is happening · Does not fit standard categories immediately.`,
+        strategy: `1. Give a neutral acknowledgement → 2. Do NOT assume a root cause (e.g. “server issue”) → 3. Gather open-ended context/error message → 4. Follow approved troubleshooting/escalation → 5. Classify once details arrive.`,
+        starter: `Thank you for bringing this matter to our attention.`,
+        exampleCustomer: `“Dear Team, Something unusual happens whenever I use the new feature in the application. I do not know what is happening.”`,
+        exampleAck: `“Thank you for bringing this matter to our attention. We understand that you have encountered an unexpected issue while using the new feature in the application.”`,
+        note: `Assessment Q14 insight: Remember to name the quadrant explicitly in exams! In live CRM work, an unfamiliar app issue may become Known Unknowns once error categories are standardized.`
+      }
+    };
+
+    const SCENARIOS_DATA = {
+      negative: {
+        title: `Negative Acknowledgements (Module 5.1 & 5.2)`,
+        summary: `“Negative acknowledgement” does not mean a rude tone—it means describing an incomplete or unsuccessful outcome reported by the customer without treating it as verified resolution.`,
+        patterns: [
+          { name: `Pattern 1 — Non-receipt of + item`, desc: `Statement, card, OTP, replacement card, or confirmation email not received.`, ex: `“This is with reference to your concern regarding the non-receipt of your November credit card statement.” (Natural alt: “We understand that you have not received your November credit card statement.”)` },
+          { name: `Pattern 2 — Non-credit of + benefit/amount`, desc: `Reward points, cashback, refund, bonus points, or miles not credited.`, ex: `“This is with reference to your concern regarding the non-credit of reward points.” (Alt: “We understand your concern regarding reward points not being credited to your account.”)` },
+          { name: `Pattern 3 — Noun + not being + V3`, desc: `Passive structure for system/record visibility: reflected, credited, processed, verified, delivered, updated, generated.`, ex: `“This is with reference to your concern regarding the payment of ₹8,500 not being reflected in your credit card account.”` }
+        ],
+        wrong: `“Upon reviewing our records, your refund has not been credited.” (Mixing verified resolution into acknowledgement, or implying processing stopped when status is unknown.)`,
+        right: `Acknowledgement: “We understand your concern regarding the pending status of your request.” · Verified Resolution (only after checking): “Our records indicate that the refund has not yet been credited.”`
+      },
+      multi: {
+        title: `Handling Multiple Concerns (Module 7.1 & 10.2)`,
+        summary: `When a customer raises 2–3 issues in one email (e.g., missing payment + late fee + reminders), never drop a concern and keep grammatical structures parallel.`,
+        patterns: [
+          { name: `Strategy 1 — Parallel Sentence Structure`, desc: `Keep all concerns in the same grammatical form (all noun phrases or all verb phrases).`, ex: `“Your requests for the reversal of the annual fee and the enhancement of your credit limit.”` },
+          { name: `Strategy 2 — Group Related Concerns`, desc: `Link payment reflection and late payment fee smoothly in one clear sentence.`, ex: `“This is with reference to your email regarding the payment not being reflected in your account and your request for the reversal of the late payment fee.”` },
+          { name: `Strategy 3 — Split Long Sentences (3+ concerns)`, desc: `Use connectors (And, As well as, We also acknowledge, Additionally, In addition) instead of one run-on sentence.`, ex: `“This is with reference to your email regarding the payment not being reflected in your credit card account. We also acknowledge your concerns regarding the late payment fee and the continued receipt of payment reminders.”` }
+        ],
+        wrong: `“Your request for the reversal of the annual fee and increase your credit limit.” (Uneven noun + verb structure.)`,
+        right: `Concern Extraction Result: “This is with reference to your follow-up email regarding the payment of ₹18,500 made on 15 December 2026 not being reflected in your credit card account and the late payment fee of ₹1,000 charged on your credit card. We understand your concern and regret the inconvenience caused to you.”`
+      },
+      claims: {
+        title: `Follow-ups & Unverified Customer Claims (Module 7.2 & 7.3)`,
+        summary: `Follow-ups have two layers (the original issue + that it remains unresolved). Unverified claims (e.g., “agent promised lifetime-free”) must be attributed to the customer—never confirmed as fact.`,
+        patterns: [
+          { name: `Follow-up Layering`, desc: `Acknowledge both the prior contact and original concern; add empathy for disappointment.`, ex: `“This is with reference to your follow-up email regarding the refund not being credited to your credit card account. We understand your disappointment and regret the inconvenience caused by the unresolved issue.”` },
+          { name: `Claim Attribution Vocabulary`, desc: `Use: “As you have stated” · “As mentioned in your email” · “You have reported” · “As per the information shared by you”.`, ex: `“This is with reference to your request for the reversal of the annual fee charged on your credit card. We understand your concern, as you have stated that you were previously informed that your credit card was lifetime-free.”` },
+          { name: `Escalation QA Precaution`, desc: `Acknowledge an escalation request without claiming transfer is done until actually completed.`, ex: `“This is with reference to your request for further review of the concern previously raised.” (Write “has been escalated” ONLY after escalation is complete.)` }
+        ],
+        wrong: `“As your credit card is lifetime-free, the annual fee should not have been charged.” (Confirms card feature & policy outcome without verification!)`,
+        right: `“We understand your concern, as you have stated that you were previously informed about a credit limit enhancement.”`
+      },
+      fraud: {
+        title: `Reported Unrecognized or Unauthorized Transactions (Module 7.4)`,
+        summary: `Accuracy, urgency, and confidentiality are critical. Never confirm “fraud” before formal investigation—distinguish Unrecognized, Reported Unauthorized, Disputed, and Confirmed Fraud.`,
+        patterns: [
+          { name: `Terminology Precision`, desc: `Unrecognized = customer cannot identify it · Reported unauthorized = customer says they did not authorize it · Disputed = formal objection · Confirmed fraud = established only after formal investigation.`, ex: `“This is with reference to your report of an unrecognized transaction of ₹3,800 on your credit card account.”` },
+          { name: `Alternative & Empathy`, desc: `Acknowledge seriousness without premature liability or reimbursement promises.`, ex: `“We understand your concern regarding a transaction that you have reported as unauthorized. We understand how concerning this situation can be.”` },
+          { name: `Forward Security Action`, desc: `Do not stop at acknowledgement—follow urgent fraud-reporting and card-blocking SOPs immediately without blaming the customer or requesting OTP/PIN/CVV.`, ex: `Follow approved urgent reporting/blocking workflow promptly.` }
+        ],
+        wrong: `“We confirm that a fraudulent transaction of ₹3,800 has been carried out on your credit card.”`,
+        right: `“This is with reference to your report of an unrecognized transaction of ₹3,800 on your credit card account. We understand how concerning this situation can be.”`
+      },
+      tech: {
+        title: `Vague or Unclear Technical Difficulties (Module 7.5)`,
+        summary: `When a customer says “Your application is not working properly,” you do not yet know if it is login, server, payment, device, or registration. Stay neutral.`,
+        patterns: [
+          { name: `Neutral Technical Opening`, desc: `Acknowledge the difficulty without guessing a root cause.`, ex: `“We understand that you are experiencing difficulties while using the mobile application.”` },
+          { name: `Targeted Clarification Bank`, desc: `Ask only for non-sensitive context needed: issue description, error text, feature attempted, consistent vs. intermittent, device/app version if required.`, ex: `“To assist you further, kindly describe the issue you are experiencing and provide the relevant error message, if available.”` },
+          { name: `Privacy Rule`, desc: `Do not demand unnecessary multiple details, default screen recordings, or sensitive screenshots.`, ex: `“Please ensure that no sensitive card or authentication details are included.”` }
+        ],
+        wrong: `“We regret the inconvenience caused by the server issue.” (Assumes an unverified server root cause!)`,
+        right: `“We understand that you are experiencing difficulties while using the mobile application. Kindly specify the feature you were attempting to use and share the relevant error message, if available.”`
+      }
+    };
+
+    const QA_DEFECT_TYPES = [
+      { id: 'prep', label: `Wrong preposition / vague "connected to" collocation` },
+      { id: 'grammar', label: `Grammar / "Request for vs. to" / capitalization / placeholder error` },
+      { id: 'unverified', label: `Unsupported assumption, premature confirmation, or claim treated as fact` },
+      { id: 'empathy', label: `Wrong empathy calibration (irrelevant or excessive apology)` },
+      { id: 'missing', label: `Missing concern, wrong reference type (e.g. follow-up), or invented details` },
+      { id: 'resolution', label: `Resolution / TAT / approval promise mixed into acknowledgement` },
+      { id: 'security', label: `Confidentiality / security violation (requesting OTP/PIN/CVV/full card)` },
+      { id: 'wordy', label: `Robotic / wordy Indian corporate English (e.g. revert back, updation)` }
+    ];
+
+    const QA_CASES = [
+      {
+        id: 'case1',
+        title: `Case 1: Routine Limit Enquiry`,
+        customerEmail: `“Hi Team, Could you please let me know the current available credit limit on my BOBCARD credit card? Thanks, Meera.”`,
+        meta: `Email Date: 19 Dec 2026 · Type: Routine Information Enquiry`,
+        draft: `this is with reference to your complaint regarding dated 19 December 2026 the available credit limit connected to your Bob Card ending with 4412. We deeply and sincerely apologize for the inconvenience caused to you.`,
+        defects: ['prep', 'grammar', 'empathy', 'missing'],
+        modelAnswer: `This is with reference to your enquiry regarding the available credit limit on your BOBCARD credit card. Thank you for reaching out to us.`,
+        explanation: `<ul>
+          <li><strong>Grammar &amp; Capitalization:</strong> Lowercase <code>this</code>, wrong word order <code>regarding dated</code>, and <code>Bob Card</code> instead of <code>BOBCARD</code>.</li>
+          <li><strong>Missing/Invented Details:</strong> Customer did not provide card ending <code>4412</code> (never invent digits!), and this is an <em>enquiry</em>, not a <em>complaint</em>.</li>
+          <li><strong>Preposition:</strong> Use <code>available credit limit on your BOBCARD credit card</code>, not <code>connected to</code>.</li>
+          <li><strong>Empathy Calibration:</strong> No inconvenience occurred—apologizing deeply in a routine enquiry is irrelevant and excessive.</li>
+        </ul>`
+      },
+      {
+        id: 'case2',
+        title: `Case 2: Damaged Card & Grammar`,
+        customerEmail: `“Dear Support, My BOBCARD card ending with 3850 is physically damaged. Please send a replacement.”`,
+        meta: `Email Date: Not provided · Card Ending: 3850`,
+        draft: `This is with reference to your request for replace your damaged credit card ending with 3850 dated [Date]. Your request has been approved and the new card will arrive in 3 days.`,
+        defects: ['grammar', 'missing', 'resolution'],
+        modelAnswer: `This is with reference to your request for the replacement of your damaged BOBCARD credit card ending with 3850.`,
+        explanation: `<ul>
+          <li><strong>Grammar &amp; Placeholder:</strong> <code>request for replace</code> mixes <em>for</em> with a verb—use <code>request for the replacement of</code> or <code>request to replace</code>. Also left a raw <code>[Date]</code> placeholder!</li>
+          <li><strong>Missing Date:</strong> When email date is unavailable, omit <code>dated</code> completely.</li>
+          <li><strong>Resolution/Promise Mixed In:</strong> Never promise approval or an unverified 3-day TAT inside the acknowledgement before checking eligibility and SOP.</li>
+        </ul>`
+      },
+      {
+        id: 'case3',
+        title: `Case 3: Follow-up Multi-Concern`,
+        customerEmail: `“I paid ₹18,500 on 15 Dec 2026 but it is still not showing. Now a ₹1,000 late fee was charged! I emailed earlier too with no fix.”`,
+        meta: `Follow-up Complaint · 2 Concerns + Amounts`,
+        draft: `This is with reference to your email regarding the non-reflection of your payment connected to your card. Kindly revert back with your mobile number updation details.`,
+        defects: ['prep', 'missing', 'wordy', 'empathy'],
+        modelAnswer: `This is with reference to your follow-up email regarding the payment of ₹18,500 made on 15 December 2026 not being reflected in your credit card account and the late payment fee of ₹1,000 charged on your credit card. We understand your concern and regret the inconvenience caused to you.`,
+        explanation: `<ul>
+          <li><strong>Missing Concerns &amp; Reference:</strong> Treated a <em>follow-up email</em> as a general email, dropped the ₹18,500 payment date/amount, and completely omitted the ₹1,000 late payment fee!</li>
+          <li><strong>Preposition:</strong> Used <code>connected to</code> instead of <code>reflected in</code> and <code>charged on</code>.</li>
+          <li><strong>Wordy/Robotic English:</strong> Used <code>non-reflection</code>, <code>revert back</code>, and <code>updation</code>.</li>
+          <li><strong>Empathy:</strong> Omitted appropriate empathy for a repeated unresolved complaint.</li>
+        </ul>`
+      },
+      {
+        id: 'case4',
+        title: `Case 4: Unverified Lifetime-Free Claim`,
+        customerEmail: `“Your sales agent promised me my card was lifetime-free, yet I was billed an annual fee of ₹1,500. Please reverse it.”`,
+        meta: `Unverified Claim + Fee Reversal Request`,
+        draft: `This is with reference to your request for the reversal of the annual fee of ₹1,500. As your credit card is lifetime-free, the annual fee should not have been charged and will be reversed.`,
+        defects: ['unverified', 'resolution'],
+        modelAnswer: `This is with reference to your request for the reversal of the annual fee of ₹1,500 charged on your BOBCARD credit card. We understand your concern, as you have stated that you were previously informed that your credit card was lifetime-free.`,
+        explanation: `<ul>
+          <li><strong>Unverified Claim Confirmed as Fact:</strong> Writing <code>As your credit card is lifetime-free, the fee should not have been charged</code> treats an unverified customer statement as confirmed bank fact. Always attribute with <code>as you have stated</code>.</li>
+          <li><strong>Unsupported Resolution Promise:</strong> Promising <code>will be reversed</code> before reviewing account terms violates the Acknowledgement vs. Resolution separation.</li>
+        </ul>`
+      },
+      {
+        id: 'case5',
+        title: `Case 5: Reported Unauthorized Txn`,
+        customerEmail: `“I just saw a ₹3,800 transaction I did not make or recognize on my credit card! Please help immediately.”`,
+        meta: `High-Risk Transaction Report`,
+        draft: `We confirm that a fraudulent transaction of ₹3,800 has been carried out on your card. To investigate, kindly share your full 16-digit card number, CVV, and the OTP received.`,
+        defects: ['unverified', 'security', 'empathy'],
+        modelAnswer: `This is with reference to your report of an unrecognized transaction of ₹3,800 on your BOBCARD credit card account. We understand how concerning this situation can be. (Follow urgent security/blocking SOP immediately without requesting secrets.)`,
+        explanation: `<ul>
+          <li><strong>Premature Fraud Confirmation:</strong> Never write <code>We confirm that a fraudulent transaction</code> before formal investigation. Use <code>unrecognized transaction</code> or <code>transaction reported as unauthorized</code>.</li>
+          <li><strong>Critical Security Violation:</strong> Requesting full card number, CVV, or OTP is strictly prohibited!</li>
+          <li><strong>Empathy:</strong> High-urgency security reports require calm empathy: <code>We understand how concerning this situation can be.</code></li>
+        </ul>`
+      },
+      {
+        id: 'case6',
+        title: `Case 6: Vague App Difficulty`,
+        customerEmail: `“Your mobile app is not working properly whenever I try to use it. Please fix it.”`,
+        meta: `Quadrant 4 · Unclear Technical Issue`,
+        draft: `We regret the inconvenience caused by the server issue in our application. We are extremely, deeply and sincerely sorry. Kindly do the needful and send a screen recording.`,
+        defects: ['unverified', 'empathy', 'wordy', 'security'],
+        modelAnswer: `We understand that you are experiencing difficulties while using the mobile application. To assist you further, kindly describe the issue you are experiencing and provide the relevant error message, if available, ensuring no sensitive card or authentication details are included.`,
+        explanation: `<ul>
+          <li><strong>Unverified Root Cause:</strong> Assuming a <code>server issue</code> when the customer gave zero technical specifics is an unsupported assumption.</li>
+          <li><strong>Excessive Apology:</strong> <code>extremely, deeply and sincerely sorry</code> is over-apologetic; keep empathy concise.</li>
+          <li><strong>Wordy / Vague:</strong> <code>Kindly do the needful</code> gives no specific instruction.</li>
+          <li><strong>Privacy/Media Precaution:</strong> Do not ask for screen recordings by default; ask for a non-sensitive description and error text first.</li>
+        </ul>`
+      }
+    ];
+
+    const MISTAKES_30 = [
+      [`1. Misidentifying customer concern`, `Read the full email carefully before drafting`],
+      [`2. Using the wrong email date`, `Verify the incoming customer email date`],
+      [`3. Writing "regarding dated"`, `Always write "email dated [date] regarding [concern]"`],
+      [`4. Omitting a relevant amount`, `Include available and relevant financial amounts`],
+      [`5. Writing wrong card ending digits`, `Verify the provided masked identifier`],
+      [`6. Inventing card ending digits`, `Omit masked digits if unavailable`],
+      [`7. Leaving [Amount] placeholder`, `Fill in the actual applicable amount`],
+      [`8. Leaving [Date] placeholder`, `Fill in the correct date or omit`],
+      [`9. Leaving + symbols in final text`, `Assemble a clean grammatical sentence`],
+      [`10. Using "connected to" everywhere`, `Select the exact banking collocation`],
+      [`11. "Request for close"`, `Write "Request to close"`],
+      [`12. "Request to closure"`, `Write "Request for closure"`],
+      [`13. "Credited in" for destination`, `Write "Credited to"`],
+      [`14. "Reflected to" for visibility`, `Write "Reflected in"`],
+      [`15. Dropping one issue in multi-concern`, `Acknowledge all relevant concerns`],
+      [`16. Treating follow-up as new query`, `Reference the follow-up / prior concern`],
+      [`17. Treating customer claim as fact`, `Attribute using "as you have stated"`],
+      [`18. Confirming unverified fraud`, `Use "reported unauthorized / unrecognized transaction"`],
+      [`19. Assuming "server issue" blindly`, `Use neutral technical acknowledgement`],
+      [`20. Irrelevant empathy (e.g. limit query)`, `Calibrate empathy to the situation`],
+      [`21. Excessive apology`, `Use one clear, sincere sentence`],
+      [`22. Unsupported approval promise`, `Confirm approvals only after verification`],
+      [`23. Unauthorized TAT mention`, `Verify approved TAT in SOP first`],
+      [`24. Requesting OTP/PIN/CVV/full card`, `Follow strict confidentiality rules`],
+      [`25. Starting sentence with lowercase "this"`, `Capitalize "This"`],
+      [`26. Typos like "his is with reference"`, `Perform final proofreading`],
+      [`27. Writing "Bob Card"`, `Always capitalize "BOBCARD"`],
+      [`28. Overly lengthy run-on sentence`, `Split into two clear sentences when needed`],
+      [`29. Mixing resolution into acknowledgement`, `Keep purpose of each separate`],
+      [`30. Repetitive paraphrasing`, `Write a clear, concise concern phrase`]
+    ];
+
+    const FLASHCARDS = [
+      { id: 'fc1', cat: 'Architecture', q: `What is the difference between Acknowledgement and Resolution?`, a: `Acknowledgement states what the customer said, wants, and experienced. Resolution states actual account findings, verification, and policy outcome. Never mix them.` },
+      { id: 'fc2', cat: 'Architecture', q: `What is the exact preposition & word order rule for email dates vs. payment dates?`, a: `Use "email dated [email date] regarding..." and "payment made on [payment date]". Never write "regarding dated", and never invent missing dates.` },
+      { id: 'fc3', cat: 'Architecture', q: `Which 1 component of the 7-part anatomy must NEVER be omitted?`, a: `The Concern. Reference, Date, Amount, Card Details, and Empathy depend on context and availability.` },
+      { id: 'fc4', cat: 'Grammar', q: `Why should you avoid "connected to your BOBCARD credit card"?`, a: `It is vague in banking English. Use exact collocations: fees are "charged on", payments are "made towards" or "reflected in", and points/refunds are "credited to".` },
+      { id: 'fc5', cat: 'Grammar', q: `Explain the difference between "Credited to" and "Reflected in".`, a: `"Credited to" shows the destination account receiving money/points. "Reflected in" shows visibility inside a statement, account, or record.` },
+      { id: 'fc6', cat: 'Grammar', q: `What is the rule for "Request for" vs. "Request to"?`, a: `"Request for" + Noun (e.g., for the closure of your card). "Request to" + Base Verb V1 (e.g., to close your card).` },
+      { id: 'fc7', cat: 'Grammar', q: `When do you use "Non-receipt of" vs. "Non-credit of"?`, a: `"Non-receipt of" is for expected items delivered to the customer (statement, card, OTP). "Non-credit of" is for amounts, refunds, cashback, or reward points.` },
+      { id: 'fc8', cat: 'Grammar', q: `Fix these 3 expressions: "updation", "revert back", "credit card bill" (when statement never arrived).`, a: `Use "update", "reply / respond", and "credit card statement".` },
+      { id: 'fc9', cat: 'Quadrants', q: `How do you distinguish Known Unknowns (Q2) from Unknown Unknowns (Q4)?`, a: `In Q2, the main concern is clear and you know what details are missing (e.g., missing payment reference). In Q4, the issue is unfamiliar and needs open exploration first.` },
+      { id: 'fc10', cat: 'Quadrants', q: `What defines Unknown Knowns (Q3) in an incoming email?`, a: `The customer uses vague references like "it", "same issue", or "still pending"—but the details already exist in the email thread or account records.` },
+      { id: 'fc11', cat: 'Quadrants', q: `Which universal starter is best for Unknown Unknowns (Q4)?`, a: `"Thank you for bringing this matter to our attention." followed by a neutral statement without guessing root causes.` },
+      { id: 'fc12', cat: 'QA', q: `How should you handle an unverified claim like "Your agent promised me a lifetime-free card"?`, a: `Attribute it neutrally ("as you have stated that you were previously informed...")—never confirm the feature or fee reversal before verification.` },
+      { id: 'fc13', cat: 'QA', q: `Why must you avoid writing "confirmed fraudulent transaction" in an initial acknowledgement?`, a: `Fraud status is only established after formal investigation. Initially write "unrecognized transaction" or "transaction reported as unauthorized".` },
+      { id: 'fc14', cat: 'QA', q: `When should you OMIT apology/empathy?`, a: `In routine information enquiries (such as available credit limit or reward balance enquiries) and customer appreciation emails.` },
+      { id: 'fc15', cat: 'QA', q: `Which customer details must NEVER be requested in clarification emails?`, a: `OTP, PIN, CVV, passwords/login credentials, and full card numbers in ordinary email.` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        skill: `Sentence Formation`,
+        q: `Which sentence places the email date and payment date correctly?`,
+        options: [
+          `This is with reference to your email regarding dated 20 December 2026 the payment on 17 December 2026.`,
+          `This is with reference to your email dated 20 December 2026 regarding the payment made on 17 December 2026.`,
+          `This is with reference to your email on 20 December 2026 regarding the payment dated 17 December 2026.`,
+          `This is with reference to your email dated 20 December 2026 connected to the payment of 17 December 2026.`
+        ],
+        correct: 1,
+        explanation: `Use "dated" immediately before the incoming email date, "regarding" before the subject, and "on" before the payment date.`
+      },
+      {
+        skill: `Sentence Formation`,
+        q: `Which pair of "Request" structures is grammatically correct?`,
+        options: [
+          `"Request for close your card" and "Request to closure your card"`,
+          `"Request for the reversal of the fee" and "Request to reverse the fee"`,
+          `"Request for reversing of the fee" and "Request to reversal the fee"`,
+          `"Request to the closure of your card" and "Request for close"`
+        ],
+        correct: 1,
+        explanation: `"Request for" takes a noun phrase ("the reversal of the fee"), while "request to" takes a base verb ("reverse").`
+      },
+      {
+        skill: `Preposition Mastery`,
+        q: `Select the sentence with the most natural banking prepositions:`,
+        options: [
+          `We understand your concern regarding the refund not being credited in your credit card account.`,
+          `We understand your concern regarding the annual fee connected to your card.`,
+          `We understand your concern regarding the amount debited from your bank account but not reflected in your credit card account.`,
+          `We understand your concern regarding the payment reflected to your statement.`
+        ],
+        correct: 2,
+        explanation: `Amounts are "debited from" a source bank account and "reflected in" a credit card account or statement.`
+      },
+      {
+        skill: `Common Customer Concerns`,
+        q: `A customer writes: "My reward points are missing from last month." What is the best professional phrase?`,
+        options: [
+          `Non-receipt of reward points in your statement`,
+          `Non-credit of reward points`,
+          `Reward points not being reflected towards your bill`,
+          `Updation of your reward points`
+        ],
+        correct: 1,
+        explanation: `Use "Non-credit of reward points" (or "reward points not being credited to your account") for points/cashback/refunds.`
+      },
+      {
+        skill: `Common Customer Concerns`,
+        q: `Which is the preferred natural replacement for "Kindly revert back at the earliest"?`,
+        options: [
+          `Kindly do the needful immediately`,
+          `Please intimate us back`,
+          `Please respond as soon as possible`,
+          `Kindly share us the revert`
+        ],
+        correct: 2,
+        explanation: `"Revert back" is repetitive; "Please respond as soon as possible" or "Kindly reply" is natural professional English.`
+      },
+      {
+        skill: `Knowledge Quadrants`,
+        q: `A customer writes only: "I still haven't received it. Why is it pending?" Checking the previous email shows they requested their November statement. Which Quadrant is this?`,
+        options: [
+          `Quadrant 1 — Known Knowns`,
+          `Quadrant 2 — Known Unknowns`,
+          `Quadrant 3 — Unknown Knowns`,
+          `Quadrant 4 — Unknown Unknowns`
+        ],
+        correct: 2,
+        explanation: `Unknown Knowns: the information was already present in the email thread ("it" = November statement), just not yet surfaced.`
+      },
+      {
+        skill: `Knowledge Quadrants`,
+        q: `A customer reports: "Something unusual happens every time I tap the new feature in the app, I don't know what it is." What is the right Quadrant & first response?`,
+        options: [
+          `Known Knowns — apologize for the server outage`,
+          `Unknown Unknowns — give a neutral acknowledgement ("Thank you for bringing this matter to our attention") and ask for non-sensitive context`,
+          `Known Unknowns — ask for their OTP and PIN to test the login`,
+          `Unknown Knowns — tell them to check their November statement`
+        ],
+        correct: 1,
+        explanation: `When the issue is unfamiliar and root cause is unknown, it is Unknown Unknowns. Never assume a server issue.`
+      },
+      {
+        skill: `Advanced Scenarios`,
+        q: `How should you acknowledge an unverified claim that an agent promised a lifetime-free card?`,
+        options: [
+          `"As your card is lifetime-free, the annual fee will be reversed."`,
+          `"We understand your concern, as you have stated that you were previously informed that your credit card was lifetime-free."`,
+          `"Our sales agent made an error, so we apologize deeply."`,
+          `Ignore the lifetime-free claim and acknowledge only the card number.`
+        ],
+        correct: 1,
+        explanation: `Acknowledge both the fee reversal request and the claim using neutral attribution ("as you have stated") without confirming policy outcomes.`
+      },
+      {
+        skill: `Advanced Scenarios`,
+        q: `Which sentence uses proper parallel structure for a multi-concern email?`,
+        options: [
+          `Your requests for the reversal of the annual fee and increase your credit limit.`,
+          `Your requests for the reversal of the annual fee and the enhancement of your credit limit.`,
+          `Your request for reverse the annual fee and credit limit enhancement.`,
+          `Your email regarding the fee reversal and to enhancing the credit limit.`
+        ],
+        correct: 1,
+        explanation: `Parallel structure pairs two matching noun phrases: "the reversal of..." and "the enhancement of...".`
+      },
+      {
+        skill: `High-Risk & Security`,
+        q: `A customer reports a ₹3,800 transaction they do not recognize. Which acknowledgement is accurate?`,
+        options: [
+          `"We confirm that a fraudulent transaction of ₹3,800 occurred on your card."`,
+          `"This is with reference to your report of an unrecognized transaction of ₹3,800 on your credit card account."`,
+          `"Please share your CVV and OTP so we can reverse the ₹3,800 fraud."`,
+          `"Do not worry, we guarantee full reimbursement within 24 hours."`
+        ],
+        correct: 1,
+        explanation: `Use "unrecognized transaction" or "reported as unauthorized" prior to formal investigation, never promise reimbursement upfront, and never ask for CVV/OTP.`
+      },
+      {
+        skill: `Empathy Calibration`,
+        q: `In which scenario should you OMIT an apology like "We regret the inconvenience caused to you"?`,
+        options: [
+          `A repeated unresolved refund complaint`,
+          `A delayed response to a missing payment email`,
+          `A routine enquiry asking for the available credit limit`,
+          `A customer facing app login failures for days`
+        ],
+        correct: 2,
+        explanation: `Routine information enquiries involve no inconvenience; apologizing would be irrelevant. Use "Thank you for your enquiry regarding..."`
+      },
+      {
+        skill: `QA Execution`,
+        q: `What is the difference between Acknowledgement and Resolution?`,
+        options: [
+          `Acknowledgement approves the request; Resolution rejects it.`,
+          `Acknowledgement references what the customer stated and wants; Resolution states verified findings and policy action.`,
+          `Acknowledgement includes the TAT; Resolution includes empathy.`,
+          `There is no difference; they should always be combined into one sentence.`
+        ],
+        correct: 1,
+        explanation: `Keeping Acknowledgement (customer's concern) separate from Resolution (post-verification findings) prevents unsupported promises.`
+      }
+    ];
+
+    /* =====================================================================
+       APPLICATION STATE (Persisted via window.notebookAppApi)
+       ===================================================================== */
+    let appState = {
+      mode: 'study',
+      activeSection: 'blueprint',
+      selectedAnatomy: 'ref',
+      selectedQuad: 'q1',
+      selectedScenario: 'negative',
+      drillAnswers: {},       // { drillId: selectedIndex }
+      qaChecked: {},          // { caseId: [defectIds] }
+      qaEvaluated: {},        // { caseId: boolean }
+      activeQaCase: 'case1',
+      fcIndex: 0,
+      fcFlipped: false,
+      fcFilter: 'all',
+      fcOrder: FLASHCARDS.map(c => c.id),
+      masteredCards: [],
+      quizIndex: 0,
+      quizAnswers: {}         // { qIdx: selectedIndex }
+    };
+
+    async function saveState() {
+      const status = document.getElementById('save-status');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          if (status) {
+            status.textContent = 'Progress saved';
+            setTimeout(() => {
+              const s = document.getElementById('save-status');
+              if (s && s.textContent === 'Progress saved') s.textContent = '';
+            }, 1600);
+          }
+        }
+      } catch (err) {
+        // Silent fallback when running outside host iframe
+      }
+      updateKpis();
+    }
+
+    /* =====================================================================
+       NAVIGATION & MODE SWITCHING
+       ===================================================================== */
+    function switchMode(mode) {
+      appState.mode = mode;
+      const studySections = ['blueprint', 'grammar', 'scenarios'];
+      const practiceSections = ['qa', 'quiz'];
+      if (mode === 'study' && !studySections.includes(appState.activeSection)) {
+        appState.activeSection = 'blueprint';
+      } else if (mode === 'practice' && !practiceSections.includes(appState.activeSection)) {
+        appState.activeSection = 'qa';
+      }
+      applyNavAndSection();
+      saveState();
+    }
+
+    function selectSection(sec) {
+      appState.activeSection = sec;
+      if (['blueprint', 'grammar', 'scenarios'].includes(sec)) {
+        appState.mode = 'study';
+      } else {
+        appState.mode = 'practice';
+      }
+      applyNavAndSection();
+      saveState();
+    }
+
+    function applyNavAndSection() {
+      const btnStudy = document.getElementById('btn-mode-study');
+      const btnPractice = document.getElementById('btn-mode-practice');
+      if (btnStudy) btnStudy.classList.toggle('is-active', appState.mode === 'study');
+      if (btnPractice) btnPractice.classList.toggle('is-active', appState.mode === 'practice');
+
+      const map = [
+        { id: 'blueprint', group: 'study' },
+        { id: 'grammar', group: 'study' },
+        { id: 'scenarios', group: 'study' },
+        { id: 'qa', group: 'practice' },
+        { id: 'quiz', group: 'practice' }
+      ];
+
+      map.forEach(item => {
+        const tab = document.getElementById(`tab-${item.id}`);
+        const panel = document.getElementById(`panel-${item.id}`);
+        const isCurrent = appState.activeSection === item.id;
+        if (tab) {
+          tab.classList.toggle('is-active', isCurrent);
+          tab.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+          tab.classList.toggle('is-mode-dim', item.group !== appState.mode);
+        }
+        if (panel) {
+          panel.classList.toggle('is-visible', isCurrent);
+        }
+      });
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click again to confirm reset';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reset Progress';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reset Progress';
+
+      appState.drillAnswers = {};
+      appState.qaChecked = {};
+      appState.qaEvaluated = {};
+      appState.masteredCards = [];
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+
+      renderAllDrills();
+      renderQaCase();
+      renderFlashcard();
+      renderQuiz();
+      saveState();
+
+      const status = document.getElementById('save-status');
+      if (status) status.textContent = 'Progress reset';
+    }
+
+    function updateKpis() {
+      const drillsCorrect = Object.keys(appState.drillAnswers).filter(id => {
+        const all = [...MINI_DRILLS.prep, ...MINI_DRILLS.req, ...MINI_DRILLS.vocab];
+        const item = all.find(d => d.id === id);
+        return item && appState.drillAnswers[id] === item.correct;
+      }).length;
+      const auditsDone = Object.keys(appState.qaEvaluated).filter(k => appState.qaEvaluated[k]).length;
+      const cardsDone = appState.masteredCards.length;
+      const quizCorrect = Object.keys(appState.quizAnswers).filter(idx => {
+        const q = QUIZ_QUESTIONS[Number(idx)];
+        return q && appState.quizAnswers[idx] === q.correct;
+      }).length;
+
+      const elD = document.getElementById('kpi-drills');
+      const elA = document.getElementById('kpi-audits');
+      const elC = document.getElementById('kpi-cards');
+      const elQ = document.getElementById('kpi-quiz');
+      if (elD) elD.textContent = `${drillsCorrect} / 9`;
+      if (elA) elA.textContent = `${auditsDone} / 6`;
+      if (elC) elC.textContent = `${cardsDone} / ${FLASHCARDS.length}`;
+      if (elQ) elQ.textContent = `${quizCorrect} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    /* =====================================================================
+       SECTION 1: ANATOMY & PRACTICE BUILDER
+       ===================================================================== */
+    function renderAnatomy() {
+      const chipsWrap = document.getElementById('anatomy-chips');
+      const inspector = document.getElementById('anatomy-inspector');
+      if (!chipsWrap || !inspector) return;
+
+      chipsWrap.innerHTML = ANATOMY_COMPONENTS.map(comp => `
+        <button type="button"
+          class="anatomy-chip ${appState.selectedAnatomy === comp.id ? 'is-selected' : ''}"
+          onclick="selectAnatomy('${comp.id}')">
+          <span class="anatomy-chip-label">${comp.label}</span>
+          <span class="anatomy-chip-text">${comp.snippet}</span>
+        </button>
+      `).join('');
+
+      const active = ANATOMY_COMPONENTS.find(c => c.id === appState.selectedAnatomy) || ANATOMY_COMPONENTS[0];
+      inspector.innerHTML = `
+        <div class="aside-box" style="margin:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <strong style="font-size:var(--subhead-size);">${active.label}</strong>
+            <span class="tag">${active.id === 'concern' ? 'Mandatory' : 'Context-Dependent'}</span>
+          </div>
+          <p style="margin:0;"><strong>Purpose:</strong> ${active.purpose}</p>
+          <p style="margin:0;"><strong>Inclusion Rule:</strong> ${active.includeRule}</p>
+        </div>
+        <div class="compare-pair">
+          <div class="compare-box compare-box--wrong">
+            <span class="compare-label">Avoid / Mistake</span>
+            <p style="margin:0;">${active.wrong}</p>
+          </div>
+          <div class="compare-box compare-box--right">
+            <span class="compare-label">Exact Standard</span>
+            <p style="margin:0;">${active.right}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectAnatomy(id) {
+      appState.selectedAnatomy = id;
+      renderAnatomy();
+      saveState();
+    }
+
+    function updateBuilder() {
+      const starterEl = document.getElementById('builder-starter');
+      const dateEl = document.getElementById('builder-date');
+      const concernEl = document.getElementById('builder-concern');
+      const amountEl = document.getElementById('builder-amount');
+      const cardEl = document.getElementById('builder-card');
+      const empEl = document.getElementById('builder-empathy');
+      const outEl = document.getElementById('builder-output');
+      if (!starterEl || !concernEl || !outEl) return;
+
+      const type = starterEl.value;
+      const dateVal = dateEl ? dateEl.value.trim() : '';
+      const concernVal = concernEl.value.trim() || 'your concern';
+      const amtVal = amountEl ? amountEl.value.trim() : '';
+      const cardVal = cardEl ? cardEl.value.trim() : '';
+      const withEmpathy = empEl ? empEl.checked : false;
+
+      const datePart = dateVal ? ` dated ${dateVal}` : ``;
+      const amtPart = amtVal ? ` of ${amtVal}` : ``;
+      const cardPart = cardVal ? ` on your BOBCARD credit card ending with ${cardVal}` : ``;
+
+      let sentence = ``;
+      if (type === 'req_for') {
+        sentence = `This is with reference to your request${datePart} for ${concernVal}${amtPart}${cardPart}.`;
+      } else if (type === 'req_to') {
+        sentence = `This is with reference to your request${datePart} to ${concernVal}${amtPart}${cardPart}.`;
+      } else if (type === 'general') {
+        sentence = `This is with reference to your email${datePart} regarding ${concernVal}${amtPart}${cardPart}.`;
+      } else if (type === 'enquiry') {
+        sentence = `This is with reference to your enquiry${datePart} regarding ${concernVal}${amtPart}${cardPart}.`;
+      } else if (type === 'concern') {
+        sentence = `We understand your concern regarding ${concernVal}${amtPart}${cardPart}.`;
+      } else if (type === 'followup') {
+        sentence = `This is with reference to your follow-up email${datePart} regarding ${concernVal}${amtPart}${cardPart}.`;
+      } else if (type === 'wish') {
+        sentence = `We understand that you wish to ${concernVal}${amtPart}${cardPart}.`;
+      } else if (type === 'difficulty') {
+        sentence = `We understand that you are experiencing difficulties ${concernVal}${cardPart}.`;
+      } else {
+        sentence = `Thank you for bringing this matter to our attention. We understand that you have encountered an unexpected issue regarding ${concernVal}.`;
+      }
+
+      if (withEmpathy) {
+        sentence += ` We regret the inconvenience caused to you.`;
+      }
+      outEl.textContent = sentence;
+    }
+
+    function loadBuilderPreset(preset) {
+      const starterEl = document.getElementById('builder-starter');
+      const dateEl = document.getElementById('builder-date');
+      const concernEl = document.getElementById('builder-concern');
+      const amountEl = document.getElementById('builder-amount');
+      const cardEl = document.getElementById('builder-card');
+      const empEl = document.getElementById('builder-empathy');
+      if (!starterEl || !dateEl || !concernEl || !amountEl || !cardEl || !empEl) return;
+
+      if (preset === 'fee') {
+        starterEl.value = 'req_for';
+        dateEl.value = '20 December 2026';
+        concernEl.value = 'the reversal of the annual fee';
+        amountEl.value = '₹1,500';
+        cardEl.value = '3850';
+        empEl.checked = true;
+      } else if (preset === 'payment') {
+        starterEl.value = 'concern';
+        dateEl.value = '';
+        concernEl.value = 'the payment not being reflected';
+        amountEl.value = '₹8,500';
+        cardEl.value = '3850';
+        empEl.checked = true;
+      } else if (preset === 'limit') {
+        starterEl.value = 'enquiry';
+        dateEl.value = '20 December 2026';
+        concernEl.value = 'the available credit limit';
+        amountEl.value = '';
+        cardEl.value = '3850';
+        empEl.checked = false;
+      }
+      updateBuilder();
+    }
+
+    async function copyBuilderDraft() {
+      const outEl = document.getElementById('builder-output');
+      const msgEl = document.getElementById('builder-copy-msg');
+      if (!outEl) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(outEl.textContent);
+        }
+        if (msgEl) {
+          msgEl.textContent = 'Copied practice draft to clipboard';
+          setTimeout(() => { if (msgEl) msgEl.textContent = ''; }, 2000);
+        }
+      } catch (e) {
+        if (msgEl) msgEl.textContent = 'Select and copy the text above';
+      }
+    }
+
+    /* =====================================================================
+       SECTION 2: GRAMMAR MINI-DRILLS & TABLES
+       ===================================================================== */
+    function renderDrillGroup(containerId, drills) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+
+      box.innerHTML = drills.map(d => {
+        const chosen = appState.drillAnswers[d.id];
+        const isAnswered = chosen !== undefined;
+        const isRight = chosen === d.correct;
+        return `
+          <div class="drill-item">
+            <div style="font-weight:600;">${d.prompt}</div>
+            <div class="drill-options">
+              ${d.options.map((opt, idx) => {
+                let cls = 'drill-opt-btn';
+                if (isAnswered) {
+                  if (idx === d.correct) cls += ' is-correct';
+                  else if (idx === chosen) cls += ' is-wrong';
+                }
+                return `<button type="button" class="${cls}" onclick="answerMiniDrill('${d.id}', ${idx})">${opt}</button>`;
+              }).join('')}
+            </div>
+            <div class="feedback-banner ${isAnswered ? 'is-visible ' + (isRight ? 'is-good' : 'is-bad') : ''}">
+              ${isAnswered ? `<strong>${isRight ? 'Correct:' : 'Review:'}</strong> ${d.explanation}` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerMiniDrill(drillId, optIdx) {
+      appState.drillAnswers[drillId] = optIdx;
+      renderAllDrills();
+      saveState();
+    }
+
+    function renderAllDrills() {
+      renderDrillGroup('mini-drills-prep', MINI_DRILLS.prep);
+      renderDrillGroup('mini-drills-req', MINI_DRILLS.req);
+      renderDrillGroup('mini-drills-vocab', MINI_DRILLS.vocab);
+    }
+
+    function renderVerbBank() {
+      const tbody = document.getElementById('verb-bank-tbody');
+      const search = document.getElementById('verb-search');
+      if (!tbody) return;
+      const q = (search ? search.value : '').trim().toLowerCase();
+      const rows = VERB_NOUN_BANK.filter(r =>
+        !q || r.verb.toLowerCase().includes(q) || r.noun.toLowerCase().includes(q) || r.pair.toLowerCase().includes(q)
+      );
+      tbody.innerHTML = rows.length ? rows.map(r => `
+        <tr>
+          <td><strong>${r.verb}</strong></td>
+          <td><strong>${r.noun}</strong></td>
+          <td>${r.pair}</td>
+        </tr>
+      `).join('') : `<tr><td colspan="3">No matching verb-noun pairs found.</td></tr>`;
+    }
+
+    function renderVocabTable() {
+      const tbody = document.getElementById('vocab-tbody');
+      const search = document.getElementById('vocab-search');
+      if (!tbody) return;
+      const q = (search ? search.value : '').trim().toLowerCase();
+      const rows = VOCAB_SWAPS.filter(r =>
+        !q || r[0].toLowerCase().includes(q) || r[1].toLowerCase().includes(q)
+      );
+      tbody.innerHTML = rows.length ? rows.map(r => `
+        <tr>
+          <td style="color:var(--error);">${r[0]}</td>
+          <td style="color:var(--positive); font-weight:600;">${r[1]}</td>
+        </tr>
+      `).join('') : `<tr><td colspan="2">No matching phrases found.</td></tr>`;
+    }
+
+    /* =====================================================================
+       SECTION 3: KNOWLEDGE QUADRANT & COMPLEX SCENARIOS
+       ===================================================================== */
+    function stepDecisionTree(branch) {
+      const prompt = document.getElementById('tree-prompt');
+      const btns = document.getElementById('tree-buttons');
+      const res = document.getElementById('tree-result');
+      if (!prompt || !btns || !res) return;
+
+      if (branch === 'reset') {
+        prompt.textContent = `Step 1: Are the customer’s concern and all relevant details clearly stated in the email?`;
+        btns.innerHTML = `
+          <button type="button" class="btn btn-primary" onclick="stepDecisionTree('clear_yes')">Yes — Concern &amp; details are clear</button>
+          <button type="button" class="btn btn-secondary" onclick="stepDecisionTree('clear_no')">No — Something is missing or unclear</button>
+        `;
+        res.className = 'feedback-banner';
+        res.textContent = '';
+        return;
+      }
+
+      if (branch === 'clear_yes') {
+        res.className = 'feedback-banner is-visible is-good';
+        res.innerHTML = `<strong>Route → Q1: Known Knowns.</strong> Action: Write a direct acknowledgement with exact banking vocabulary and verified details.`;
+        selectQuadrant('q1');
+        return;
+      }
+
+      if (branch === 'clear_no') {
+        prompt.textContent = `Step 2: Review the previous email thread and authorized account records. What did you find?`;
+        btns.innerHTML = `
+          <button type="button" class="btn btn-primary" onclick="stepDecisionTree('found_prev')">Found in thread/records</button>
+          <button type="button" class="btn btn-secondary" onclick="stepDecisionTree('missing_known')">Concern clear, specific details missing</button>
+          <button type="button" class="btn btn-secondary" onclick="stepDecisionTree('unfamiliar')">Issue is still unfamiliar / unclear</button>
+          <button type="button" class="btn btn-secondary" onclick="stepDecisionTree('reset')">Restart Triage</button>
+        `;
+        res.className = 'feedback-banner';
+        res.textContent = '';
+        return;
+      }
+
+      if (branch === 'found_prev') {
+        res.className = 'feedback-banner is-visible is-good';
+        res.innerHTML = `<strong>Route → Q3: Unknown Knowns.</strong> Action: Replace vague pronouns ("it", "same issue") with the actual concern from records. Do not re-ask for info you already have.`;
+        selectQuadrant('q3');
+      } else if (branch === 'missing_known') {
+        res.className = 'feedback-banner is-visible is-good';
+        res.innerHTML = `<strong>Route → Q2: Known Unknowns.</strong> Action: Acknowledge the known concern, then clarify the specific missing items via the approved secure channel.`;
+        selectQuadrant('q2');
+      } else if (branch === 'unfamiliar') {
+        res.className = 'feedback-banner is-visible is-good';
+        res.innerHTML = `<strong>Route → Q4: Unknown Unknowns.</strong> Action: Give a neutral acknowledgement ("Thank you for bringing this matter to our attention"), avoid guessing root cause, and investigate.`;
+        selectQuadrant('q4');
+      }
+    }
+
+    function selectQuadrant(qKey) {
+      appState.selectedQuad = qKey;
+      ['q1', 'q2', 'q3', 'q4'].forEach(k => {
+        const b = document.getElementById(`quad-btn-${k}`);
+        if (b) b.classList.toggle('is-active', k === qKey);
+      });
+      const detail = document.getElementById('quadrant-detail');
+      const d = QUADRANT_DATA[qKey];
+      if (!detail || !d) return;
+
+      detail.innerHTML = `
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+          <strong style="font-family:var(--font-headline); font-size:var(--subhead-size);">${d.title}</strong>
+          <span class="tag tag-slate">Universal Starter: ${d.starter}</span>
+        </div>
+        <p style="margin:0;"><strong>Definition:</strong> ${d.definition}</p>
+        <p style="margin:0;"><strong>How to Spot:</strong> ${d.indicators}</p>
+        <p style="margin:0;"><strong>Action Strategy:</strong> ${d.strategy}</p>
+        <div class="compare-pair" style="margin-top:var(--space-xs);">
+          <div class="email-card" style="background:var(--surface-container-low);">
+            <span class="field-label">Solved Example — Customer Input</span>
+            <p style="margin:0;">${d.exampleCustomer}</p>
+          </div>
+          <div class="compare-box compare-box--right">
+            <span class="compare-label">Solved Acknowledgement</span>
+            <p style="margin:0;">${d.exampleAck}</p>
+          </div>
+        </div>
+        <p style="margin:0; font-size:var(--label-size); color:var(--secondary); font-weight:600;">${d.note}</p>
+      `;
+      saveState();
+    }
+
+    function selectScenario(key) {
+      appState.selectedScenario = key;
+      ['negative', 'multi', 'claims', 'fraud', 'tech'].forEach(k => {
+        const btn = document.getElementById(`scen-tab-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === key);
+      });
+      const container = document.getElementById('scenario-content');
+      const s = SCENARIOS_DATA[key];
+      if (!container || !s) return;
+
+      container.innerHTML = `
+        <div style="display:grid; gap:var(--space-md); padding-top:var(--space-md);">
+          <div>
+            <h4 style="margin:0; font-family:var(--font-headline); font-size:var(--subhead-size);">${s.title}</h4>
+            <p style="margin:var(--space-xs) 0 0;">${s.summary}</p>
+          </div>
+
+          <div class="card-grid">
+            ${s.patterns.map(p => `
+              <div class="aside-box" style="margin:0;">
+                <strong>${p.name}</strong>
+                <span>${p.desc}</span>
+                <em style="color:var(--secondary);">${p.ex}</em>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="compare-pair">
+            <div class="compare-box compare-box--wrong">
+              <span class="compare-label">High-Risk Mistake</span>
+              <p style="margin:0;">${s.wrong}</p>
+            </div>
+            <div class="compare-box compare-box--right">
+              <span class="compare-label">Compliant Standard</span>
+              <p style="margin:0;">${s.right}</p>
+            </div>
+          </div>
+        </div>
+      `;
+      saveState();
+    }
+
+    /* =====================================================================
+       SECTION 4: EMPATHY & QA AUDIT LAB
+       ===================================================================== */
+    function renderQaTabs() {
+      const strip = document.getElementById('qa-case-tabs');
+      if (!strip) return;
+      strip.innerHTML = QA_CASES.map((c, idx) => {
+        const isDone = appState.qaEvaluated[c.id];
+        return `
+          <button type="button"
+            class="subtab-btn ${appState.activeQaCase === c.id ? 'is-active' : ''}"
+            onclick="selectQaCase('${c.id}')">
+            Case ${idx + 1}${isDone ? ' ✓' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectQaCase(caseId) {
+      appState.activeQaCase = caseId;
+      renderQaCase();
+      saveState();
+    }
+
+    function renderQaCase() {
+      renderQaTabs();
+      const idx = QA_CASES.findIndex(c => c.id === appState.activeQaCase);
+      const c = QA_CASES[idx >= 0 ? idx : 0];
+      const counter = document.getElementById('qa-case-counter');
+      const emailEl = document.getElementById('qa-customer-email');
+      const metaEl = document.getElementById('qa-email-meta');
+      const draftEl = document.getElementById('qa-trainee-draft');
+      const listEl = document.getElementById('qa-checklist-box');
+      const revealPanel = document.getElementById('qa-reveal-panel');
+
+      if (!c || !emailEl || !draftEl || !listEl) return;
+      if (counter) counter.textContent = `Case ${idx + 1} of ${QA_CASES.length} · ${c.title}`;
+      emailEl.textContent = c.customerEmail;
+      if (metaEl) metaEl.textContent = c.meta;
+      draftEl.textContent = c.draft;
+
+      const checked = appState.qaChecked[c.id] || [];
+      const isEvaluated = Boolean(appState.qaEvaluated[c.id]);
+
+      listEl.innerHTML = QA_DEFECT_TYPES.map(def => {
+        const isUserChecked = checked.includes(def.id);
+        const isActualDefect = c.defects.includes(def.id);
+        let stateCls = '';
+        let badge = '';
+        if (isEvaluated) {
+          if (isUserChecked && isActualDefect) {
+            stateCls = 'is-hit';
+            badge = `<span class="tag tag-positive" style="margin-left:auto;">Spotted</span>`;
+          } else if (!isUserChecked && isActualDefect) {
+            stateCls = 'is-missed';
+            badge = `<span class="tag" style="margin-left:auto;">Missed Error</span>`;
+          } else if (isUserChecked && !isActualDefect) {
+            stateCls = 'is-false-alarm';
+            badge = `<span class="tag tag-error" style="margin-left:auto;">Not Present</span>`;
+          }
+        }
+        return `
+          <label class="qa-check-item ${stateCls}">
+            <input type="checkbox" ${isUserChecked ? 'checked' : ''} onchange="toggleQaCheck('${c.id}', '${def.id}', this.checked)">
+            <span>${def.label}</span>
+            ${badge}
+          </label>
+        `;
+      }).join('');
+
+      if (revealPanel) {
+        if (isEvaluated) {
+          revealPanel.style.display = 'grid';
+          const hits = checked.filter(id => c.defects.includes(id)).length;
+          const falsePos = checked.filter(id => !c.defects.includes(id)).length;
+          const banner = document.getElementById('qa-audit-score-banner');
+          const modelEl = document.getElementById('qa-model-answer');
+          const expEl = document.getElementById('qa-explanation');
+          if (banner) {
+            const perfect = hits === c.defects.length && falsePos === 0;
+            banner.className = `feedback-banner is-visible ${perfect ? 'is-good' : 'is-bad'}`;
+            banner.textContent = `Audit Result: Spotted ${hits} of ${c.defects.length} actual defects${falsePos > 0 ? ` (${falsePos} false alarm${falsePos > 1 ? 's' : ''})` : ''}.`;
+          }
+          if (modelEl) modelEl.textContent = c.modelAnswer;
+          if (expEl) expEl.innerHTML = c.explanation;
+        } else {
+          revealPanel.style.display = 'none';
+        }
+      }
+    }
+
+    function toggleQaCheck(caseId, defectId, isChecked) {
+      if (!appState.qaChecked[caseId]) appState.qaChecked[caseId] = [];
+      const arr = appState.qaChecked[caseId];
+      if (isChecked && !arr.includes(defectId)) arr.push(defectId);
+      if (!isChecked) appState.qaChecked[caseId] = arr.filter(x => x !== defectId);
+      saveState();
+    }
+
+    function evaluateQaCase() {
+      appState.qaEvaluated[appState.activeQaCase] = true;
+      renderQaCase();
+      saveState();
+    }
+
+    function resetCurrentQaCase() {
+      appState.qaChecked[appState.activeQaCase] = [];
+      appState.qaEvaluated[appState.activeQaCase] = false;
+      renderQaCase();
+      saveState();
+    }
+
+    function renderMistakesTable() {
+      const tbody = document.getElementById('mistakes-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = MISTAKES_30.map((m, i) => `
+        <tr>
+          <td><span class="index-num">${String(i + 1).padStart(2, '0')}</span></td>
+          <td style="color:var(--error);">${m[0].replace(/^\d+\.\s*/, '')}</td>
+          <td style="color:var(--positive); font-weight:600;">${m[1]}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* =====================================================================
+       SECTION 5: FLASHCARDS & MASTERY QUIZ
+       ===================================================================== */
+    function getFilteredCards() {
+      const ordered = appState.fcOrder
+        .map(id => FLASHCARDS.find(c => c.id === id))
+        .filter(Boolean);
+      if (appState.fcFilter === 'all') return ordered;
+      return ordered.filter(c => c.cat === appState.fcFilter);
+    }
+
+    function renderFlashcard() {
+      const deck = getFilteredCards();
+      if (!deck.length) return;
+      if (appState.fcIndex >= deck.length) appState.fcIndex = 0;
+      const card = deck[appState.fcIndex];
+
+      const counter = document.getElementById('fc-counter');
+      const btn = document.getElementById('flashcard-btn');
+      const faceLbl = document.getElementById('fc-face-label');
+      const catTag = document.getElementById('fc-category-tag');
+      const textEl = document.getElementById('fc-text');
+      const hintEl = document.getElementById('fc-hint');
+      const masterBtn = document.getElementById('btn-fc-master');
+
+      if (counter) counter.textContent = `Card ${appState.fcIndex + 1} of ${deck.length}`;
+      if (catTag) catTag.textContent = card.cat;
+      if (btn) btn.classList.toggle('is-flipped', appState.fcFlipped);
+      if (faceLbl) faceLbl.textContent = appState.fcFlipped ? 'Rule & Answer · Click to Flip Back' : 'Question / Prompt · Click to Flip';
+      if (textEl) textEl.textContent = appState.fcFlipped ? card.a : card.q;
+      if (hintEl) hintEl.textContent = appState.fcFlipped ? 'Click card to return to prompt' : 'Click card to reveal rule';
+
+      const isMastered = appState.masteredCards.includes(card.id);
+      if (masterBtn) {
+        masterBtn.textContent = isMastered ? 'Mastered ✓ (Click to Unmark)' : 'Mark as Mastered';
+        masterBtn.className = isMastered ? 'btn btn-primary' : 'btn btn-accent';
+      }
+    }
+
+    function flipFlashcard() {
+      appState.fcFlipped = !appState.fcFlipped;
+      renderFlashcard();
+      saveState();
+    }
+
+    function nextFlashcard() {
+      const deck = getFilteredCards();
+      appState.fcIndex = (appState.fcIndex + 1) % deck.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    function prevFlashcard() {
+      const deck = getFilteredCards();
+      appState.fcIndex = (appState.fcIndex - 1 + deck.length) % deck.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    function filterFlashcards() {
+      const sel = document.getElementById('fc-filter');
+      if (!sel) return;
+      appState.fcFilter = sel.value;
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    function shuffleFlashcards() {
+      const arr = [...appState.fcOrder];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      appState.fcOrder = arr;
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    function toggleMasteredCard() {
+      const deck = getFilteredCards();
+      const card = deck[appState.fcIndex];
+      if (!card) return;
+      if (appState.masteredCards.includes(card.id)) {
+        appState.masteredCards = appState.masteredCards.filter(id => id !== card.id);
+      } else {
+        appState.masteredCards.push(card.id);
+      }
+      renderFlashcard();
+      saveState();
+    }
+
+    /* Quiz */
+    function renderQuiz() {
+      const q = QUIZ_QUESTIONS[appState.quizIndex];
+      if (!q) return;
+
+      const prog = document.getElementById('quiz-progress-label');
+      const skill = document.getElementById('quiz-skill-tag');
+      const scoreLbl = document.getElementById('quiz-running-score');
+      const qEl = document.getElementById('quiz-question');
+      const optsEl = document.getElementById('quiz-options');
+      const fbEl = document.getElementById('quiz-feedback');
+
+      const totalCorrect = Object.keys(appState.quizAnswers).filter(idx => {
+        const item = QUIZ_QUESTIONS[Number(idx)];
+        return item && appState.quizAnswers[idx] === item.correct;
+      }).length;
+
+      if (prog) prog.textContent = `Question ${appState.quizIndex + 1} of ${QUIZ_QUESTIONS.length}`;
+      if (skill) skill.textContent = q.skill;
+      if (scoreLbl) scoreLbl.textContent = `Score: ${totalCorrect} / ${QUIZ_QUESTIONS.length}`;
+      if (qEl) qEl.textContent = q.q;
+
+      const chosen = appState.quizAnswers[appState.quizIndex];
+      const answered = chosen !== undefined;
+
+      if (optsEl) {
+        optsEl.innerHTML = q.options.map((opt, idx) => {
+          let cls = 'quiz-option';
+          if (answered) {
+            if (idx === q.correct) cls += ' is-correct';
+            else if (idx === chosen) cls += ' is-wrong';
+          }
+          const letter = String.fromCharCode(65 + idx);
+          return `
+            <button type="button" class="${cls}" onclick="answerQuizQuestion(${idx})">
+              <span class="index-num">${letter}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (fbEl) {
+        if (answered) {
+          const isRight = chosen === q.correct;
+          fbEl.className = `feedback-banner is-visible ${isRight ? 'is-good' : 'is-bad'}`;
+          fbEl.innerHTML = `<strong>${isRight ? 'Correct!' : 'Not quite.'}</strong> ${q.explanation}`;
+        } else {
+          fbEl.className = 'feedback-banner';
+          fbEl.textContent = '';
+        }
+      }
+    }
+
+    function answerQuizQuestion(idx) {
+      appState.quizAnswers[appState.quizIndex] = idx;
+      renderQuiz();
+      saveState();
+    }
+
+    function nextQuizQuestion() {
+      appState.quizIndex = (appState.quizIndex + 1) % QUIZ_QUESTIONS.length;
+      renderQuiz();
+      saveState();
+    }
+
+    function prevQuizQuestion() {
+      appState.quizIndex = (appState.quizIndex - 1 + QUIZ_QUESTIONS.length) % QUIZ_QUESTIONS.length;
+      renderQuiz();
+      saveState();
+    }
+
+    function retryQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click again to restart quiz';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Restart Quiz';
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Restart Quiz';
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderQuiz();
+      saveState();
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        // Proceed with defaults if outside host
+      }
+
+      const fcFilterEl = document.getElementById('fc-filter');
+      if (fcFilterEl) fcFilterEl.value = appState.fcFilter || 'all';
+
+      applyNavAndSection();
+      renderAnatomy();
+      updateBuilder();
+      renderAllDrills();
+      renderVerbBank();
+      renderVocabTable();
+      selectQuadrant(appState.selectedQuad || 'q1');
+      selectScenario(appState.selectedScenario || 'negative');
+      renderQaCase();
+      renderMistakesTable();
+      renderFlashcard();
+      renderQuiz();
+      updateKpis();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
